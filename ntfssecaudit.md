@@ -32,15 +32,42 @@ Older versions of the command were called **secaudit**, with the same options.
 
 The valid combinations of options and args are:
 * **ntfssecaudit -h file**
+
 displays in an human readable form the hexadecimal security descriptors saved in **file**. This can be used to turn a verbose output into a very verbose output.
 
 * **ntfssecaudit -a[rv] volume**
+
 audits the volume : all the global security data on **volume** are scanned and errors are displayed. If option **-r** is present, all files and directories are also scanned and their relations to global security data are checked. This can produce a lot of data.
 This option is not effective on volumes formatted for old NTFS versions (pre NTFS 3.0). Such volumes have no global security data.
 When errors are signalled, it is advisable to repair the volume with an appropriate tool (such as **chkdsk**.)
 
 * **ntfssecaudit [-v] file**
+
 displays the security parameters of **file**: its interpreted Linux mode (rwx flags in octal) and Posix ACL[1], and its security descriptor if verbose output.
+
+* **ntfssecaudit -r[v] directory**
+
+displays the security parameters of all files and subdirectories in **directory** : their interpreted Linux modes (rwx flags in octal) and Posix ACLs[1], and their security descriptor if verbose output. 
+
+* **ntfssecaudit -b[v] directory**
+
+recursively extracts to standard output the NTFS ACLs of files in **directory**.
+
+* **ntfssecaudit -s[ev] volume [backup-file]**
+
+sets the NTFS ACLs as indicated in **backup-file** or standard input. The input data must have been created on Windows. The other applications which use the volume have to be closed. With option -e, also sets extra parameters (currently Windows attrib).
+
+* **ntfssecaudit perms file**
+
+sets the security parameters of **file** to **perms**. Perms is the Linux requested mode (rwx flags, expressed in octal form as in **chmod**), or a Posix ACL[1] (expressed like in **setfacl -m**). It sets a new NTFS ACL which is effective for Linux and Windows. The other applications which use the same volume have to be closed.
+
+* **ntfssecaudit -r[v] perms directory**
+
+sets the security parameters of all files and subdirectories in **directory** to **perms**. Perms is the Linux requested mode (rwx flags, expressed in octal form as in **chmod**), or a Posix ACL[1] expressed like in **setfacl -m**). This sets new ACLs which are effective for Linux and Windows. The other applications which use the same volume have to be closed.
+
+* **ntfssecaudit -u[v] file**
+
+displays a proposal for a user mapping file, based on the ownership parameters set by Windows on **file**, assuming this file was created on Windows by the user to map. The Linux login and group have to be inserted into the displayed information and copied to the file **.NTFS-3G\UserMapping** where **.NTFS-3G** is a hidden subdirectory of the root of the partition for which the mapping is to be defined. This will cause the ownership of files created on that volume by this user on Linux to be the same as the original **file**.
 
 ## Linux version
 
