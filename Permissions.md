@@ -55,14 +55,14 @@ A special line may be inserted **at the end** of the mapping file to define a pa
 If no interoperation is wanted, and no real user mapping is required, such a generic mapping can be used, either explicitly, or by defining the mount options **permissions** or **acl**. Files defined on Linux as readable by anybody will still be readable by any user on Windows.
 
 The location of the mapping file may be redefined by the mount option **"usermapping=path"**. If the path is absolute, it designates a file on _a previously mounted_ file system, if the path is relative, it designates a file _relative to the root_ of the NTFS file system being mounted. Designating another file system when mounting through /etc/fstab may fail when the file systems are mounted in parallel. No protection is currently set or checked on the mapping file itself. It should obviously be only accessible by an Administrator (implicitly mapped to root).
-A simple way to determine the SIDs, is to apply [ntfssecaudit](ntfssecaudit.md) to a file created on Windows by the user to be mapped:
+A simple way to determine the SIDs, is to apply [ntfssecaudit](ntfssecaudit) to a file created on Windows by the user to be mapped:
 ```
 # with ntfssecaudit version >= 1.4.0
 ntfssecaudit -u file-created-on-Windows
 # with an older ntfssecaudit (version >= 1.3.22)
 ntfssecaudit -vv file-created-on-Windows | grep ':dec'
 ```
-A very basic utility [ntfsusermap](ntfsusermap.md) has also been developped to build a mapping file either on Windows or on Linux.
+A very basic utility [ntfsusermap](ntfsusermap) has also been developped to build a mapping file either on Windows or on Linux.
 
 ## Using as a POSIX ACL
 Two drafts on ACL features ([IEEE 1003.1e/2c](http://users.suse.com/%7Eagruen/acl/posix/Posix_1003.1e-990310.pdf)) have been defined by a POSIX working group. Though they never became standards, some Linux distributions have them integrated out of the box over ext2/ext3/ext4 file systems (Fedora, Ubuntu, Suse and others), but non-Linux systems (FreeBSD, OpenIndiana, etc.) do not support them. The POSIX ACLs make it possible to grant access rights for reading, writing and executing to any designated user or group, thus providing a better control on access to files in complex situations.
