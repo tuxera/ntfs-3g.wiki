@@ -137,6 +137,21 @@ setfattr -h -v $REPARSE -n system.ntfs_reparse_data target-file
 ```
 
 ## NTFS ACLs
+The NTFS ACLs are used to control access to files or directories. On linux they are translated into [ownership, permissions and Posix ACLs parameters](../Permissions).
+
+The NTFS ACL of a file or directory is mapped to an extended attribute named **system.ntfs_acl**, and is returned as a raw variable-length record of small-endian items. All the components of the ACL are returned : the owner id, the group id, the discretionary ACL and the system ACL.
+The setting of a new NTFS ACL is rejected is the consistency check fails.
+
+Examples:
+```bash
+# Display the NTFS ACL of the file source-file
+getfattr -h -e hex -n system.ntfs_acl source-file
+
+# Copy the ACL of the file source-file to the file target-file
+ACL=`getfattr -h -e hex -n system.ntfs_acl source-file | \
+         grep '=' | sed -e 's/^.*=//'`
+setfattr -h -v $ACL -n system.ntfs_acl target-file
+```
 ## DOS names
 ## File times
 ## Object ids
