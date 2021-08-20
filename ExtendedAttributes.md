@@ -152,8 +152,56 @@ ACL=`getfattr -h -e hex -n system.ntfs_acl source-file | \
          grep '=' | sed -e 's/^.*=//'`
 setfattr -h -v $ACL -n system.ntfs_acl target-file
 ```
+
 ## DOS names
+An NTFS file may have an alternate short name to enable access by legacy application which can only process files whose name complies to a 8.3 pattern (the main part of the name has at most 8 characters, followed by a dot and a suffix which has at most 3 characters). Linux usually does not use such short names.
+
+The short name of a file can be queried and set as if it were the value of an extended attribute named **system.ntfs_dos_name**. When there is a short name, the character set used to build both the short and the long name is restricted : control characters (whose code is less than 0x20) and nine specific characters (<>:"\/|?*) are not allowed in either name. As a consequence no short name can be set on a file whose existing name contains forbidden characters.
+
+The Windows algorithm to derive a short name from a long name is not enforced by Linux, only the character set and the unicity of _case-sensitive_ names are checked. When queried, the short name is always capitalized.
+
+Getting or Setting dos names on **files with several names (hard links) is buggy** and was not detected in older versions. As it may lead to corruptions, this facility is discontinued.
+
+Please note:
+* a file cannot have several short names and associated long names,
+* setting a DOS name requires having write access to the parent directory
+
+Examples:
+```
+# Display the short name of the file source-file
+getfattr -h -n system.ntfs_dos_name source-file
+
+# Set TARGET~1 as the short name of the file target-file
+setfattr -h -v "TARGET~1" -n system.ntfs_dos_name target-file
+```
+
 ## File times
+An NTFS file is qualified by a set of four time stamps "_representing the number of 100-nanosecond intervals since January 1, 1601 (UTC)_", though UTC has not been defined for years before 1961 because of unknown variations of the earth rotation. These are:
+* the time the file was created,
+* the time the file was last written or truncated
+* the time the file was last accessed,
+* the time some attribute of the file was last changed
+
+_(The attribute system.ntfs_times_be only exists since ntfs-3g-2010.5.22AC.5)_
+These times are mapped to two extended attributes named **system.ntfs_times** and **system.ntfs_times_be** as an array of 64-bit quantities in the above order. For the former the times are represented with the endianness of the processor used, for the latter, they are represented as big-endian values. All four times can be queried, but only the first three can be set, as the last one records, for unknown purpose, the time of any change (possibly journalling, mirroring or backup). Creation time is set if the value is defined with at least 8 bytes, modification time is set if the value is defined with at least 16 bytes, and access time is set if the value is defined with at least 24 bytes.
+
+Example:
+```bash
+# Get and hex display the creation time of the file source-file
+CRTIME=`getfattr -h -e hex -n system.ntfs_times source-file | \
+       grep '=' | sed -e 's/^.*=\(0x................\).*$/\1/'`
+echo $CRTIME
+# Set only this creation time to the file target-file
+setfattr -h -v $CRTIME -n system.ntfs_times target-file
+```
+_(The attributes system.ntfs_crtime and system.ntfs_crtime_be only exist since ntfs-3g-2010.5.22AC.5)_
+Moreover, the creation time is mapped to two extended attributes named **system.ntfs_crtime **and **system.ntfs_crtime_be** as 64-bit values represented in the two endianness modes.
+
 ## Object ids
+Object ids (OIDs, also called GUIDs or UUIDs) are 16-byte labels identifying objects unambiguously. On NTFS, files and directories may have their own local OID which points to the initial OID of the file concatenated to the OID of the volume and the domain on which the file was initially created (64 bytes in all). The OID can thus be used to find files and directories which were relocated (see [MSDN](http://msdn.microsoft.com/en-us/library/aa363997%28VS.85%29.aspx))
+
+The full GUID of a file is mapped to an extended attribute named **system.ntfs_object_id** as a sequence of 64 bytes. 
+
 ## EFS Info
+
 ## NTFS EA
