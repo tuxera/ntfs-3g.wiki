@@ -195,7 +195,7 @@ echo $CRTIME
 setfattr -h -v $CRTIME -n system.ntfs_times target-file
 ```
 _(The attributes system.ntfs_crtime and system.ntfs_crtime_be only exist since ntfs-3g-2010.5.22AC.5)_
-Moreover, the creation time is mapped to two extended attributes named **system.ntfs_crtime **and **system.ntfs_crtime_be** as 64-bit values represented in the two endianness modes.
+Moreover, the creation time is mapped to two extended attributes named **system.ntfs_crtime** and **system.ntfs_crtime_be** as 64-bit values represented in the two endianness modes.
 
 ## Object ids
 Object ids (OIDs, also called GUIDs or UUIDs) are 16-byte labels identifying objects unambiguously. On NTFS, files and directories may have their own local OID which points to the initial OID of the file concatenated to the OID of the volume and the domain on which the file was initially created (64 bytes in all). The OID can thus be used to find files and directories which were relocated (see [MSDN](http://msdn.microsoft.com/en-us/library/aa363997%28VS.85%29.aspx))
@@ -203,5 +203,21 @@ Object ids (OIDs, also called GUIDs or UUIDs) are 16-byte labels identifying obj
 The full GUID of a file is mapped to an extended attribute named **system.ntfs_object_id** as a sequence of 64 bytes. 
 
 ## EFS Info
+EFS is the methodology used in NTFS to deal with encrypted files. An encrypted file consists of the user data, encoded such that an unauthorized person is not able to interpret it, and the decryption information, the EFS Info, which contains the key, encrypted so that only authorized people can get it in order to interpret the user data.
+
+_(The attribute system.ntfs_efsinfo only exists since ntfs-3g-2010.5.22AC.5)_
+The decryption information is mapped to an extended attribute named _system.ntfs_efsinfo_. It can thus be retrieved and recreated, so that backup applications can save and restore encrypted files and associated data without interpreting anything. The EFS info is specific to a file, so the file contents, its user extended attributes and the EFS info have to be kept associated.
+
+Reading and writing raw encrypted data and decryption information are only possible when using the mount option efs_raw. This causes the size of the raw data to appear slightly bigger than the original data. When the option **efs_raw** is set, the EFS info is automatically mapped to the alternate extended attribute **user.ntfs.efsinfo** in user name space for easier use with standard backup tools.
+
+Please note : encryption and compression are not compatible. Do not restore an encrypted file into a directory marked for compression.
 
 ## NTFS EA
+The set of EAs is an attribute of files of directories originally designed to hold extended attributes for the OS/2 operating system. This attribute is not what Unix uses to store its own extended attributes, though the concepts are much similar. It was not much used until Windows 8 came out, but some usage is emerging now.
+
+_(The attribute system.ntfs_ea only exists since ntfs-3g-2014.2.15AR.1)_
+The full set of EAs of a file or directory is mapped to the extended attribute **system.ntfs_ea**, and there is no direct access to an individual EA. The structure of each individual EA is what Windows defines as [FILE_FULL_EA_INFORMATION](http://msdn.microsoft.com/en-us/library/windows/hardware/ff545793%28v=vs.85%29.aspx), with the difference that the last NextEntryOffset field is not seen as zero as it is in the Win32 functions **ZwQueryEaFile()** and **ZwSetEaFile()**. The on-disk representations are however the same.
+
+When setting a set of EAs, its consistency is checked and the update is rejected if the check fails.
+
+Please note : a file or directory cannot have both a set of EAs and [Reparse Data](#reparse-data).
