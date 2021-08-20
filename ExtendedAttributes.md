@@ -116,6 +116,26 @@ setfattr -h -v 0x00000001 -n system.ntfs_attrib_be target-file
 setfattr -h -v 0x10080000 -n system.ntfs_attrib target-directory
 ```
 ## Reparse Data
+NTFS use reparse data to define special actions before opening a file or directory. For instance reparse data is used to define [Windows junctions and symlinks](../Junctions).
+
+If present, the reparse data of a file or directory is mapped to an extended attribute named system.ntfs_reparse_data, and is returned as a raw variable-length record of small-endian items.
+Please note:
+* Setting invalid reparse data may have adverse consequences, as no check can be done when setting new data,
+* when creating or deleting a junction or symlink by setting or deleting reparse data, the status of the file is not updated in the system caches and subsequent actions on the file may fail. The caches can be updated by setting the owner again after the reparse data change.
+* for creating a junction or symlink by setting reparse data, the type of the target (plain file or directory) must match the type of the source on which the reparse data is set.
+* a file or directory cannot have both reparse data and a [set of EAs](#ntfs-ea).
+
+Examples:
+```bash
+# Display the reparse data of the file source-file
+getfattr -h -e hex -n system.ntfs_reparse_data source-file
+
+# Copy the reparse data of the file source-file to the file target-file
+REPARSE=`getfattr -h -e hex -n system.ntfs_reparse_data source-file | \
+         grep '=' | sed -e 's/^.*=//'`
+setfattr -h -v $REPARSE -n system.ntfs_reparse_data target-file
+```
+
 ## NTFS ACLs
 ## DOS names
 ## File times
