@@ -116,7 +116,7 @@ setfattr -h -v 0x00000001 -n system.ntfs_attrib_be target-file
 setfattr -h -v 0x10080000 -n system.ntfs_attrib target-directory
 ```
 ## Reparse Data
-NTFS use reparse data to define special actions before opening a file or directory. For instance reparse data is used to define [Windows junctions and symlinks](../Junctions).
+NTFS use reparse data to define special actions before opening a file or directory. For instance reparse data is used to define [Windows junctions and symlinks](../wiki/Junctions).
 
 If present, the reparse data of a file or directory is mapped to an extended attribute named system.ntfs_reparse_data, and is returned as a raw variable-length record of small-endian items.
 Please note:
@@ -137,7 +137,7 @@ setfattr -h -v $REPARSE -n system.ntfs_reparse_data target-file
 ```
 
 ## NTFS ACLs
-The NTFS ACLs are used to control access to files or directories. On linux they are translated into [ownership, permissions and Posix ACLs parameters](../Permissions).
+The NTFS ACLs are used to control access to files or directories. On linux they are translated into [ownership, permissions and Posix ACLs parameters](../wiki/Permissions).
 
 The NTFS ACL of a file or directory is mapped to an extended attribute named **system.ntfs_acl**, and is returned as a raw variable-length record of small-endian items. All the components of the ACL are returned : the owner id, the group id, the discretionary ACL and the system ACL.
 The setting of a new NTFS ACL is rejected is the consistency check fails.
