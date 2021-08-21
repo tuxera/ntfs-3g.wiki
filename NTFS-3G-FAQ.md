@@ -1,4 +1,4 @@
-# NTFS-3G FAQ
+**This section documents and answers the most common questions about the NTFS-3G driver. Please see the driver release history and make sure you have the latest one.**
 
 ## Most popular
 
