@@ -195,6 +195,37 @@ Yes. You need to use NTFS-3G 1.2506 or later and the FUSE kernel module from the
 </details>
 
 ## Applications
+<details><summary>WHY DOES WINE CRASH?</summary>
+User mounted partitions, e.g. when using the ‘user’ or ‘users’ mount options in the /etc/fstab file, are done with the ‘noexec’ mount option by default for security reasons. This means that memory mapping (mmap) files for execution will be denied.Another reason can be the lack of kernel support for shared writable mmap which was added to Linux kernel 2.6.26.
+
+Solution: Add the ‘exec’ mount option to the end of the mount options. It’s important that the option to be the last one, otherwise other mount option can over judge its effect. However please also note that Wine was not designed to run arbitrary applications directly from a Windows partition. To do so, one must install the Windows application via Wine onto the Windows partition first.
+</details>
+
+<details><summary>WHY ARE FIREFOX SAVED FILES EMPTY? OR WHY DOES FIREFOX DUPLICATE FILE EXTENSIONS?</summary>
+This is a <a href="https://bugs.launchpad.net/ubuntu/+source/firefox/+bug/65164">known bug in Firefox</a> which affects FAT32 and NTFS partitions;
+
+Status: Not NTFS-3G problem. The latest Firefox releases should fix this problem.
+</details>
+
+<details><summary>WHY DOES VMWARE CRASH DURING STARTUP?</summary>
+VMware tries to use shared writable mmap for paging files but it can’t detect that it’s not always supported.
+
+Workaround: Set “mainMem.useNamedFile=FALSE” in the .vmx file. It will disable paging files and VMware will work fine, often with much better performance.
+
+Status: The VMware bug has been fixed in all hosted products (Workstation, Fusion, Player, …) released after Jan 30th 2008. Alternatively use Linux kernel 2.6.26 or later.
+</details>
+
+<details><summary>WHY IS VMWARE SLOW?</summary>
+VMware uses shared writable mmap for paging files but it doesn’t detect that this method is very inefficient.
+
+Workaround: Set “mainMem.useNamedFile=FALSE” in the .vmx file and VMware will perform much better. Please also see this VMware Knowledge Base article which addresses troubleshooting the most common hosted disk I/O performance problems.
+</details>
+
+<details><summary>CAN I INSTALL BOTH NTFSPROGS AND NTFS-3G?</summary>
+Since 2011, ntfsprogs is bundled with NTFS-3G and you have to use the same version for both.
+
+Be careful with older ntfsprogs-2.0.0 because it had some reliability issues.
+</details>
 ## Performance
 ## Windows CHKDSK
 ## Miscellaneous
