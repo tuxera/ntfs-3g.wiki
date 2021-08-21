@@ -43,8 +43,8 @@ If your computer has a SSD plugged in, it might be used by Windows as a cache co
 **What does “Invalid or incomplete multibyte or wide character” mean?**
 
 Please make sure your terminal, terminal emulator or file manager is [Unicode](http://en.wikipedia.org/wiki/Unicode) capable and set it to UTF-8 handling.
-
-### WHY DO NTFS FILE SYSTEM CHECKS FAIL AT BOOT TIME?
+</details>
+<details><summary>WHY DO NTFS FILE SYSTEM CHECKS FAIL AT BOOT TIME?</summary>
 No open source NTFS checker is known to have been developed, so there is no point in requesting such a check.
 
 Until such a checker is available, do not enable the check at boot time and set the last (sixth) field of NTFS entries in **/etc/fstab** to zero. Use a proprietary checker, such as chkdsk on Windows, when a check or fix is wanted, typically after an unsafe unmount (power disruption, etc.).
@@ -57,8 +57,9 @@ To avoid any loss of data, be sure the fast restarting of Windows is disabled. T
 ```
 powercfg /h off
 ```
+</details>
 
-### CAN NTFS-3G CORRUPT THE MASTER BOOT RECORD (MBR) OR THE PARTITION TABLE?
+<details><summary>CAN NTFS-3G CORRUPT THE MASTER BOOT RECORD (MBR) OR THE PARTITION TABLE?</summary>
 Both the [MBR](http://en.wikipedia.org/wiki/Master_boot_record) and the [partition table](http://en.wikipedia.org/wiki/Master_boot_record) are outside of the NTFS disk area. This means that those disk areas are not visible and not accessible to the driver. Moreover NTFS-3G doesn’t need either information to function. It doesn’t read, write or modify any of them. In fact, the operating system doesn’t even let NTFS-3G to access those disk areas.The MBR and the partition table are typically modified (corrupted) by boot managers, partitioners, security software, recovery software, viruses and other malwares, or some hardware fault.
 </details>
 
@@ -72,8 +73,9 @@ Solution: Please ask your distribution developers to fix the Linux kernel proble
 
 <details><summary>WHY HAVE CHMOD AND CHOWN NO EFFECT?</summary>
 By default files on NTFS are owned by root with full access to everyone. To get standard per-file protection you should mount with the “permissions” option. Moreover, if you want the permissions to be interoperable with a specific Windows configuration, you have to map the users.
+</details>
 
-### WHY CAN’T UNPRIVILEGED USERS MOUNT BLOCK DEVICES?
+<details><summary>WHY CAN’T UNPRIVILEGED USERS MOUNT BLOCK DEVICES?</summary>
 **Why can’t unprivileged users mount block devices? or**
 
 **Why do I get “fusermount: option blkdev is privileged” error?**
