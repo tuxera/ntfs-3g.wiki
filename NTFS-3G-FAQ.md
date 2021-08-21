@@ -44,6 +44,7 @@ If your computer has a SSD plugged in, it might be used by Windows as a cache co
 
 Please make sure your terminal, terminal emulator or file manager is [Unicode](http://en.wikipedia.org/wiki/Unicode) capable and set it to UTF-8 handling.
 </details>
+
 <details><summary>WHY DO NTFS FILE SYSTEM CHECKS FAIL AT BOOT TIME?</summary>
 No open source NTFS checker is known to have been developed, so there is no point in requesting such a check.
 
@@ -60,7 +61,9 @@ powercfg /h off
 </details>
 
 <details><summary>CAN NTFS-3G CORRUPT THE MASTER BOOT RECORD (MBR) OR THE PARTITION TABLE?</summary>
-Both the [MBR](http://en.wikipedia.org/wiki/Master_boot_record) and the [partition table](http://en.wikipedia.org/wiki/Master_boot_record) are outside of the NTFS disk area. This means that those disk areas are not visible and not accessible to the driver. Moreover NTFS-3G doesn’t need either information to function. It doesn’t read, write or modify any of them. In fact, the operating system doesn’t even let NTFS-3G to access those disk areas.The MBR and the partition table are typically modified (corrupted) by boot managers, partitioners, security software, recovery software, viruses and other malwares, or some hardware fault.
+<p>
+Both the <a href="http://en.wikipedia.org/wiki/Master_boot_record">MBR</a> and the [partition table](http://en.wikipedia.org/wiki/Master_boot_record) are outside of the NTFS disk area. This means that those disk areas are not visible and not accessible to the driver. Moreover NTFS-3G doesn’t need either information to function. It doesn’t read, write or modify any of them. In fact, the operating system doesn’t even let NTFS-3G to access those disk areas.The MBR and the partition table are typically modified (corrupted) by boot managers, partitioners, security software, recovery software, viruses and other malwares, or some hardware fault.
+</p>
 </details>
 
 <details><summary>WHY DO I GET “WARNING: DEFICIENT LINUX KERNEL DETECTED”?</summary>
@@ -166,6 +169,31 @@ Workaround : either set the uid option, or remove permission related options, or
 </details>
 
 ## Functionality
+<details><summary>CAN I USE NTFS AS THE ROOT FILE SYSTEM?</summary>
+Yes, this is possible and some distributions do it. For instance <a href="http://wubi-installer.org/">WUBI</a>, the Ubuntu Installer for Windows.
+</details>
+
+<details><summary>CAN I USE SWAP FILE SAFELY, DEADLOCK FREE ON NTFS?</summary>
+Yes, this is possible if it’s properly setup. Below is the example how to create, initialize and turn on a 2 GB swap file safely, deadlock free:
+dd if=/dev/zero of=swapfile bs=1M count=2000 mkswap swapfile swapon swapfile
+You must turn off the swap file with ‘swapoff’ before you would be able to unmount NTFS. Please also note that other solutions, for example using swap on a loop device, are not safe and can cause deadlock!
+</details>
+
+<details><summary>CAN I BOOT LINUX FROM NTFS?</summary>
+Yes. For example by using LILO, the same way as with any other filesystem: copy the Linux boot files to NTFS, configure /etc/lilo.conf then run lilo.
+</details>
+
+<details><summary>CAN I EXPORT NTFS VIA NFS?</summary>
+Yes. There are two solutions depending on the Linux kernel version:
+
+Obsolete: Use the FUSE kernel module from the FUSE 2.7.4 software package and please read the FUSE README.NFS file.
+Preferred: Use the FUSE kernel module included in the Linux 2.6.27 and later kernels.
+</details>
+
+<details><summary>CAN I USE NTFS-3G ON LINUX 2.4 KERNELS?</summary>
+Yes. You need to use NTFS-3G 1.2506 or later and the FUSE kernel module from the FUSE 2.5.3 package. Please see more details in the FUSE README file.
+</details>
+
 ## Applications
 ## Performance
 ## Windows CHKDSK
