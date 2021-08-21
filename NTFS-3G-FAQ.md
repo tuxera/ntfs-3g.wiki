@@ -162,3 +162,9 @@ This generally happens when permission options are partially set and the uid of 
 
 Workaround : either set the uid option, or remove permission related options, or else use the permissions option.
 </details>
+
+## Functionality
+## Applications
+## Performance
+## Windows CHKDSK
+## Miscellaneous
