@@ -226,6 +226,102 @@ Since 2011, ntfsprogs is bundled with NTFS-3G and you have to use the same versi
 
 Be careful with older ntfsprogs-2.0.0 because it had some reliability issues.
 </details>
+
 ## Performance
+<details><summary>WHY IS WRITING SLOW USING ‘DD’, ‘AMAROK’ OR ‘ENCFS’?</summary>
+By default they use the possible smallest, 512 or 1024 bytes, write block size which results **eight or four times** more work to do for FUSE, kernel and NTFS-3G. Since they are not optimized yet, the performance will suffer almost one fold in the worst case. Use at least 4 kB block size and the write speed will improve dramatically. Encfs is hit by a Linux kernel deficiency. Since it uses a non-page size internal header thus writes are not page aligned and the kernel will split them which halves encfs write performance.
+
+Amarok performance may depend on the codec. Updating FLAC files are known to be slow because the software uses very small buffer size.
+</details>
+
+<details><summary>WHY IS THE DRIVER SLOW?</summary>
+Normally the I/O performance of NTFS-3G and the other file systems are very comparable. However there can be several reasons for real or believed inadequate performance in certain scenarios. All software and hardware components must work flawlessly together to get the best possible performance and if just one of them fails in some way then the overall system performance can suffer noticeably. If the NTFS-3G driver uses close to 100% CPU time then it’s usually a driver issue, though not always. Please see the details and <a href="https://www.tuxera.com/community/ntfs-3g-faq/#highcpu"explanation here</a>.
+
+If the NTFS-3G driver doesn’t use close to 100% CPU time then the problem is typically not directly related to and not caused by the NTFS-3G driver. The most likely explanations are
+
+* USB is running in Low-Speed (0.1875 MB/sec) or Full-Speed (maximum 1.5 MB/sec) mode instead of High-Speed mode (maximum 60 MB/sec). The USB performance is reported to be exceptionally bad on Mac OS X. Many users claimed that Firewire is much faster. Please note that NTFS-3G is independent of the bus type (USB, Firewire, SATA, PATA, etc), and the overall performance can depend on the bus type and its driver quality significantly.
+* There is a slow USB device attached to one of the ports of the USB hub to which the disk is attached.
+* Using the sync mount option which forces extra writes to device (do not use sync unless you have a good reason.)
+* Unaligned partition on a 4096 byte sector size hard driver like Western Digital Caviar Green.
+* Solid State Disks (SSD), USB and other flash drives can have many reasons for low performance:
+ * The write performance of some Intel and other SSDs can <a href="http://www.pcper.com/article.php?aid=669">dramatically fall with use</a>. Low level formatting may help temporarily.
+ * The write performance of some Intel and other SSDs can significantly drop when the disk endurance management feature automatic turns on to enable the device to have, at a minimum, five year useful life. The typical limit is 20 GB writes per day.
+ * The random write and parallel performance of many flash, USB and SSD hardware can be as <a href="http://www.anandtech.com/storage/showdoc.aspx?i=3531&p=2">low as 0.02 MB/s</a>.
+ * Defragmentation causes even worse performance and shorten the life of these drives.
+ * Partitions not aligned to flash block boundaries.
+ * Heavy temporary file and small file activity.
+ * Heavy page (swap) file activity.
+* DMA is turned off. Check the BIOS and use hdpram, sdparm, blktool on Linux.
+* Using an embedded device or a very fast I/O subsystem (100+ MB/s, RAID).
+* Hardware or bad sector errors. Check the log files under /var/log.
+* Some external USB drivers may power down during write activity which can cause big delays for I/O operations.
+* Not using the <a href="http://macntfs-3g.blogspot.com/">performance improved driver on Mac OS X</a>.
+* A software ignores errors or doesn’t have correct error handling. In such cases the problem often becomes visible in NTFS-3G, not in the faulty software.
+* Some Nautilus releases have a <a href="http://bugzilla.gnome.org/show_bug.cgi?id=363400">performance bug</a> with files larger than around 20 MB. The problem goes away if command line tools or alternative file managers, like Thunar or Konqueror, are used.
+* Not using at least NTFS-3G Version 2009.3.8.
+
+Status: An optimized, high-performance version, primarily for consumer electronics devices, is available <a href="http://www.tuxera.com/products/tuxera-ntfs-embedded/">commercially</a>.
+</details>
+
+<details><summary>WHY DOES THE DRIVER HAVE HIGH CPU UTILIZATION?</summary>
+The most common explanations are
+
+* Not using at least NTFS-3G Version 2009.3.8.
+* Writing multi-GB files on a highly internally fragmented volume.
+* Some software are using the most inefficient block sizes by default.
+* A highly sparse file is being regularly written or updated.
+* You are using transparent compression (you may disable compression alltogether by using the option nocompression or disable compression per directory)
+* Some software indeed do intensive file operations sometimes (Beagle, Amarok collectionscanner, updatedb, Spotlight, etc).
+* The CPU usage is not directly visible in case of kernel file system drivers but this is not true for user space drivers. That is, they are in the process list unlike the kernel drivers. Higher CPU usage is normal and expected in some scenarios. This is true for most file systems, not only NTFS-3G.
+* The NTFS block size (cluster size) is smaller than 4096 bytes. This often happens, for instance, if FAT32 was converted to NTFS. The driver always logs this information for block devices. You can search for the value of the ‘blksize’ in the system log files under the /var/logs directory. Typically this information can be found in the ‘messages’ or ‘daemon.log’ log file, depending on your operating system.
+* Using an embedded device or a very fast I/O subsystem (100+ MB/s, RAID).
+* VMware is not using “mainMem.useNamedFile=FALSE” in the .vmx file.
+
+Workaround: using the mount option “big_writes” generally reduces the CPU usage, provided the software requesting the writes supports big blocks.
+
+Status: An optimized, high-performance version, primarily for consumer electronics devices, is available commercially.
+</details>
+
+<details><summary>WHY IS WRITING HUGE FILES SLOWING DOWN?</summary>
+Either you don’t use at least NTFS-3G Version 2009.3.8 or your disk space is highly fragmented in a close to full cluster allocation zone, or a highly sparse file is being updated (e.g. a bittorent file, VMware image file).
+
+Workaround: Use a software which can compact the disk space (e.g. the free, open source ntfsresize: shrink then enlarge after making a backup). Please note, file level defragmentation, what the built-in Windows defragmenter is only capable, does not help usually.
+
+Solution: Please the status information here.
+</details>
+
 ## Windows CHKDSK
+<details><summary>WHY DOES CHKDSK REPORT “FREE SPACE MARKED AS ALLOCATED IN THE MFT BITMAP”?</summary>
+
+Chkdsk sometimes optimizes the NTFS layout and later finds its own bugs (for instance when an index root attribute is moved from extent MFT record to the base one). This is not a problem with NTFS-3G.
+
+Workaround: No need, this is a CHKDSK bug.
+
+Status: The latest NTFS-3G optimized NTFS index metadata layout.
+</details>
+
+<details><summary>WHY DOES CHKDSK REPORT “CLEANING UP XXX UNUSED …”?</summary>
+The typical detailed error messages are the following (XXX are numbers): Cleaning up XXX unused index entries from index $SII of file 0x9. Cleaning up XXX unused index entries from index $SDH of file 0x9. Cleaning up XXX unused security descriptors. These messages are part of an optimization process which is completely independent of NTFS-3G. Nothing to worry about them.
+
+Workaround: No need.
+
+Status: Not NTFS-3G problem.
+</details>
+
+<details><summary>WHY DOES CHKDSK REPORT “DELETING AN INDEX ENTRY FROM INDEX $O OF FILE 25”?</summary>
+These messages are part of the CHKDSK maintenance process and are independent of NTFS-3G. Nothing to worry about them.
+
+Workaround: No need.
+
+Status: Not NTFS-3G problem.
+</details>
+
+<details><summary>WHY DOES CHKDSK REPORT “CORRECTING ERRORS IN THE UPPERCASE FILE”?</summary>
+Newer versions of Windows use the latest character table as defined by the Unicode consortium, and CHKDSK checks against the table defined on the system on which it is running. As a consequence a mismatch on the uppercase table is found when the table does not have the same version as the current system. This may have some visible consequence when listing files which have some very rare characters in their names.
+
+Currently, mkntfs creates the same uppercase file as was defined by Windows Vista.
+
+Workaround: No need.
+</details>
+
 ## Miscellaneous
