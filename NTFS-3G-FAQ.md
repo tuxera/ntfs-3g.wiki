@@ -2,6 +2,47 @@
 
 ## Most popular
 
+<details><summary>WHY CAN’T UNPRIVILEGED USERS MOUNT BLOCK DEVICES?</summary>
+**Why can’t unprivileged users mount block devices? or**
+
+**Why do I get “fusermount: option blkdev is privileged” error?**
+
+Unprivileged block device mounts work only if all the below requirements are met:
+
+1. ntfs-3g is compiled with integrated FUSE support
+2. the ntfs-3g binary is at least version 1.2506
+3. the ntfs-3g binary is set to setuid-root
+4. the user has access right to the volume
+5. the user has access right to the mount point
+
+The root user can make an ntfs-3g binary setuid-root as shown below
+chown root $(which ntfs-3g)   chmod 4755 $(which ntfs-3g)
+In such case the driver will also be able
+
+to fix common FUSE kernel module loading problems
+to create the required but sometimes incorrectly removed or missing FUSE device file
+Please note that using setuid-root can result unforeseen privilege escalation and its usage is discouraged. Only the absolutely trusted users must be granted such access. Below is an example how this can be done for users in the ntfsuser group to be able to mount any NTFS volume if they have also the needed volume access rights.
+addgroup ntfsuser   chown root:ntfsuser $(which ntfs-3g)   chmod 4750 $(which ntfs-3g)   usermod -aG ntfsuser allowed-user
+The setuid-root ntfs-3g driver applies the principle of least privilege during its lifetime as a safety measure.
+</details>
+
+<details><summary>WHY DOES NTFS-3G REPEATEDLY WANT WINDOWS FULLY SHUT DOWN?</summary>
+When Windows 8 (or subsequent versions) is restarted using its fast restarting feature, part of the metadata of all mounted partitions on internal disks are restored to the state they were at the previous closing down. As a consequence, changes made on Linux may be lost. This can happen on any NTFS partition on an internal disk when leaving Windows by selecting "Shut down""or "Hibernate". Leaving Windows by selecting "Restart" is apparently safe.
+
+To avoid any loss of data, be sure the fast restarting of Windows is disabled. This can be achieved by issuing as an administrator the command:
+```
+powercfg /h off
+```
+</details>
+
+<details><summary>WHY DO I GET SYMLINKS TO “UNSUPPORTED REPARSE POINT”?</summary>
+NTFS uses a “reparse point” feature to trigger advanced features. The most common ones are junctions and symlinks which ntfs-3g translates to Posix style symlinks. A few other reparse point types can be interpreted by ntfs-3g provided a specific plugin is installed. Currently these are files deduplicated by Windows Server 2012 and compressed system files used by Windows 10, which can both be read since ntfs-3g-2016.2.22AR.1
+
+When ntfs-3g provides no support for some reparse point type, it is displayed as a symlink to “unsupported reparse point”.
+</details>
+
+## Usage
+
 <details><summary>HOW CAN I HOTPLUG AND AUTOMOUNT NTFS DEVICES?</summary>
 The NTFS hotplug and automount support is highly distribution specific regarding the used technologies and the preferred mount configuration. This is what should happen on a higher level:
 
@@ -36,8 +77,6 @@ powercfg /h off
 If your computer has a SSD plugged in, it might be used by Windows as a cache controlled either by the hardware (“Intel Fast Response Technology”) or by software (“Expresscache”, “ReadyCache”, etc.). This feature is generally not compatible with both Windows and Linux and you may have to disable it.
 </details>
 
-## Usage
-
 <details><summary>WHY ARE SOME FILENAMES GARBLED?</summary>
 **Why are some filenames garbled? or**
 **What does “Invalid or incomplete multibyte or wide character” mean?**
@@ -49,15 +88,6 @@ Please make sure your terminal, terminal emulator or file manager is [Unicode](h
 No open source NTFS checker is known to have been developed, so there is no point in requesting such a check.
 
 Until such a checker is available, do not enable the check at boot time and set the last (sixth) field of NTFS entries in **/etc/fstab** to zero. Use a proprietary checker, such as chkdsk on Windows, when a check or fix is wanted, typically after an unsafe unmount (power disruption, etc.).
-</details>
-
-<details><summary>WHY DOES NTFS-3G REPEATEDLY WANT WINDOWS FULLY SHUT DOWN?</summary>
-When Windows 8 (or subsequent versions) is restarted using its fast restarting feature, part of the metadata of all mounted partitions on internal disks are restored to the state they were at the previous closing down. As a consequence, changes made on Linux may be lost. This can happen on any NTFS partition on an internal disk when leaving Windows by selecting "Shut down""or "Hibernate". Leaving Windows by selecting "Restart" is apparently safe.
-
-To avoid any loss of data, be sure the fast restarting of Windows is disabled. This can be achieved by issuing as an administrator the command:
-```
-powercfg /h off
-```
 </details>
 
 <details><summary>CAN NTFS-3G CORRUPT THE MASTER BOOT RECORD (MBR) OR THE PARTITION TABLE?</summary>
