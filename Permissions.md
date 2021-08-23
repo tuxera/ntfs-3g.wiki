@@ -1,5 +1,15 @@
 # File Ownership and Permissions
 
+## Table of Contents
+0. [Introduction](#introduction)
+1. [Relying on a Native NTFS ACL](#relying-on-a-native-ntfs-acl)
+2. [Mapping the Users](#mapping-the-users)
+3. [Using as a POSIX ACL](#using-as-a-posix-acl)
+4. [Applying Windows-type inheritance](#applying-windows-type-inheritance)
+5. [Mount Options](#mount-options)
+6. [Limitations](#limitations)
+
+## Introduction
 NTFS has a native data organisation which Windows uses to control access to files. To each file are associated an owner, a group, and a list of users who are allowed or denied to access the file for some purpose. The same data can be used by Linux on a dual-boot computer to control access to files, but as the underlying concepts are different, approximations have to be made. The Windows permissions are more general and some configurations cannot be defined or used in Linux.
 
 Anyway, both Linux and Windows associate an owner and a group to files. In Linux, the basic rights to access the file are defined for owner, group and world. In some Linux configurations, similar rights can be granted to users and groups which are unrelated to the owner. In Windows multiple individual or collective users with specific rights may be defined for a file. The list of rights attached to a file is known as an ACL (Access Control List), and a set of rights defined for a user is known as an ACE (Access Control Entry).
