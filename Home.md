@@ -15,7 +15,7 @@ Besides the common file system features as defined by POSIX, NTFS-3G provides sp
 * Compression : [creating and updating compressed files](Using-Transparently-Compressed-Files) are supported.
 * Access to plugins for processing special file formats, such as the system compression of Windows 10.
 * Plugin for reading the deduplicated files stored by Windows servers.
-* Tools for managing ownership, permissions and ACLs : [ntfssecaudit](ntfssecaudit) checks the integrity of ownership, permissions and ACL, [ntfsusermap](Using-ntfsusermap-to-Build-a-User-Mapping-File) gives help to configure ownership.
+* Tools for managing ownership, permissions and ACLs : [ntfssecaudit](Checking-Ownership-and-Permission-Data-in-an-NTFS-Volume) checks the integrity of ownership, permissions and ACL, [ntfsusermap](Using-ntfsusermap-to-Build-a-User-Mapping-File) gives help to configure ownership.
 * Applying unfinished metadata updates by ntfsrecover when a device was unsafely unplugged from Windows.
 
 A general presentation of NTFS, NTFS-3G and Tuxera NTFS was made at the CELF Embedded Linux Conference at Grenoble, France, on Oct 16, 2009. This presentation is available [here](https://jp-andre.pagesperso-orange.fr/elc2009.zip).
