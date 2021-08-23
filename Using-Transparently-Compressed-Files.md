@@ -1,5 +1,3 @@
-# Using Transparently Compressed Files
-
 ## Table of Contents
 0. [Introduction](#introduction)
 1. [Basic Compression](#basic-compression)
