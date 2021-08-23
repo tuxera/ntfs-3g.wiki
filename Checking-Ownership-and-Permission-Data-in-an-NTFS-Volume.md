@@ -1,4 +1,3 @@
-# Checking Ownership and Permission Data in an NTFS Volume
 **ntfssecaudit** displays the ownership and permissions of a set of files on an NTFS file system, and checks their consistency. It can be started in terminal mode only (no graphical user interface is available) either on Linux or on Windows.
 
 The available options are the same in Linux and Windows though the syntax may be different, and in both cases, you issue in a terminal window a command such as :
