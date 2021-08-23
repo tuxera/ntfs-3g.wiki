@@ -11,7 +11,7 @@ Besides the common file system features as defined by POSIX, NTFS-3G provides sp
 * File ownership and permissions : the [ownership and permissions](File-Ownership-and-Permissions) of files, implemented according to POSIX rules, are interoperable with Windows.
 * POSIX ACLs : the ACLs, are an extension to [ownership and permissions](File-Ownership-and-Permissions), as defined in a POSIX draft.
 * Junction points : the [junction points and symbolic](Junctions) links created by Windows are seen as symbolic links.
-* Access to NTFS Internal data : a few useful internal data are mapped to [extended attributes](ExtendedAttributes) for easier access.
+* Access to NTFS Internal data : a few useful internal data are mapped to [extended attributes](Using-Extended-Attributes) for easier access.
 * Compression : [creating and updating compressed files](Compression) are supported.
 * Access to plugins for processing special file formats, such as the system compression of Windows 10.
 * Plugin for reading the deduplicated files stored by Windows servers.
