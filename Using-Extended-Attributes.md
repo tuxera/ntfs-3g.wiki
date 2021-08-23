@@ -1,5 +1,3 @@
-# Using Extended Attributes
-
 ## Table of Contents
 0. [Introduction](#introduction)
 1. [NTFS Attribute](#ntfs-attributes)
