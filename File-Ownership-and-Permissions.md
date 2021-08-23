@@ -1,5 +1,3 @@
-# File Ownership and Permissions
-
 ## Table of Contents
 0. [Introduction](#introduction)
 1. [Relying on a Native NTFS ACL](#relying-on-a-native-ntfs-acl)
