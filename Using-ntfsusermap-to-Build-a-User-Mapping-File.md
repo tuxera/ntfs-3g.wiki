@@ -1,4 +1,3 @@
-# Using ntfsusermap to Build a User Mapping File
 When you install the security support in ntfs-3g for the first time, you have to define the mapping of Windows accounts to Linux logins for every user who owns files which should be visible from both Windows and Linux. ntfsusermap is a basic utility to help you in doing that, it is available for both systems with a few differences.
 
 ## Windows version
