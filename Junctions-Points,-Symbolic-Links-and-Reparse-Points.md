@@ -1,5 +1,3 @@
-# Junctions Points, Symbolic Links and Reparse Points
-
 ## Table of Contents
 0. [Introduction](#introduction)
 1. [Directory Junctions](#directory-junctions)
