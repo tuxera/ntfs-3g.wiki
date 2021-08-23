@@ -1,4 +1,13 @@
 # Using Transparently Compressed Files
+
+## Table of Contents
+0. [Introduction](#introduction)
+1. [Basic Compression](#basic-compression)
+2. [Deduplicated Files](#deduplicated-files)
+3. [System Compressed Files](#system-compressed-files)
+4. [Basic Compression Method](#basic-compression-method)
+
+## Introduction
 NTFS has a special internal storage format for compressed files. This format is compatible with compressing and decompressing on the fly, which makes transparent reading and writing compressed files by applications possible without explicitly starting a compression tool. Doing so, storage space is saved at the expense of computing requirements and files stored on slow devices may be read faster than uncompressed ones.
 
 Another compression method has been brought by Windows Server 2012 through the deduplication feature : similar parts of different files are only stored once and compressed. This requires an examination of all the files in the file system so it is not compatible with deduplicating on the fly. Deduplicated files are however organized as reparse points, so that the reassembly of parts needed for a transparent reading can be triggered. The deduplication is mostly used for saving space on backup storage.
