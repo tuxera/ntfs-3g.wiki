@@ -1,4 +1,13 @@
 # Junctions Points, Symbolic Links and Reparse Points
+
+## Table of Contents
+0. [Introduction](#introduction)
+1. [Directory Junctions](#directory-junctions)
+2. [Volume Junctions](#volume-junctions)
+3. [Symbolic Links defined since Vista](#symbolic-links-defined-since-vista)
+4. [Other Types of Reparse Points](#other-types-of-reparse-points)
+
+## Introduction
 NTFS defines the concept of "[reparse point](http://msdn.microsoft.com/en-us/library/aa365503%28VS.85%29.aspx)" which is an optional attribute of files and directories meant to define some sort of preprocessing before accessing the said file or directory. For instance reparse points can be used to redirect access to files which have been moved to long term storage so that some application would retrieve them and make them directly accessible.
 
 A [Junction point](http://support.microsoft.com/kb/205524) is a specific reparse point to redirect a directory access to another directory which can be on the same volume or another volume. There are two sorts of junction points : _volume junctions_, which redirect directories to a whole volume (for instance to escape the 26 drive letters limit in Windows) and _directory junctions_, which redirect directories to another directory. In both situations the redirection target is defined by an absolute path.
