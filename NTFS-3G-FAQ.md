@@ -3,7 +3,8 @@
 ## Most popular
 
 <details><summary>WHY CAN’T UNPRIVILEGED USERS MOUNT BLOCK DEVICES?</summary>
-**Why can’t unprivileged users mount block devices? or**
+
+**Why can't unprivileged users mount block devices?** or
 
 **Why do I get “fusermount: option blkdev is privileged” error?**
 
