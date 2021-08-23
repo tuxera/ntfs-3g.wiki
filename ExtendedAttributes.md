@@ -1,4 +1,18 @@
 # Using Extended Attributes
+
+## Table of Contents
+0. [Introduction](#introduction)
+1. [NTFS Attribute](#ntfs-attributes)
+2. [Reparse Data](#reparse-data)
+3. [NTFS ACLs](#ntfs-acls)
+4. [DOS names](#dos-names)
+5. [File times](#file-times)
+6. [Object ids](#object-ids)
+7. [EFS Info](#efs-info)
+8. [NTFS EA](#ntfs-ea)
+
+## Introduction
+
 Extended attributes are properties organized in (name, value) pairs, optionally set to files or directories in order to record information which cannot be stored in the file itself. They are supported by operating systems such as Windows, Linux, Solaris, MacOSX and others, with variations.
 
 On Linux, specifically, four categories of extended attributes have been defined:
