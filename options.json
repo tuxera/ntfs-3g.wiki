@@ -1,0 +1,26 @@
+{
+  "menu": {
+    "item": "{{#levelRepeat}}  {{/levelRepeat}}* [{{{title}}}]({{{link}}})\n",
+    "category": "{{#levelRepeat}}  {{/levelRepeat}}* {{#link}}[{{{title}}}]({{{link}}}){{/link}}{{^link}}{{{title}}}{{/link}}\n{{{subitems}}}",
+    "category-1": "{{{subitems}}}\n"
+  },
+  "rules": {
+    "exclude": [
+      "Using-ntfsusermap-to-Build-a-User-Mapping-File.md"
+    ],
+    "order": [
+      "NTFS-3G-FAQ.md",
+      "Home.md",
+      "Checking-Ownership-and-Permission-Data-in-an-NTFS-Volume.md",
+      "File-Ownership-and-Permissions.md",
+      "Junctions-Points,-Symbolic-Links-and-Reparse-Points.md",
+      "Using-Extended-Attributes.md",
+      "Using-Transparently-Compressed-Files.md"
+    ]
+  },
+  "separator": ":-",
+  "linkTemplate": "./%s",
+  "menuFile": "_Sidebar.md",
+  "multilang": false,
+  "menuOnly": true
+}
