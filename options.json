@@ -15,7 +15,8 @@
       "File-Ownership-and-Permissions.md",
       "Junctions-Points,-Symbolic-Links-and-Reparse-Points.md",
       "Using-Extended-Attributes.md",
-      "Using-Transparently-Compressed-Files.md"
+      "Using-Transparently-Compressed-Files.md",
+      "NTFS-3G-Release-History.md"
     ]
   },
   "separator": ":-",
