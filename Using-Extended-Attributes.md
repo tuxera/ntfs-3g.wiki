@@ -128,7 +128,7 @@ setfattr -h -v 0x00000001 -n system.ntfs_attrib_be target-file
 setfattr -h -v 0x10080000 -n system.ntfs_attrib target-directory
 ```
 ## Reparse Data
-NTFS use reparse data to define special actions before opening a file or directory. For instance reparse data is used to define [Windows junctions and symlinks](../wiki/Junctions).
+NTFS use reparse data to define special actions before opening a file or directory. For instance reparse data is used to define [Windows junctions and symlinks](../wiki/Junctions-Points,-Symbolic-Links-and-Reparse-Points).
 
 If present, the reparse data of a file or directory is mapped to an extended attribute named system.ntfs_reparse_data, and is returned as a raw variable-length record of small-endian items.
 Please note:
