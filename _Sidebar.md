@@ -1,3 +1,4 @@
+![](https://raw.githubusercontent.com/wiki/tuxera/ntfs-3g/images/ntfs-3g-small.gif)
   * [NTFS 3G FAQ](./NTFS-3G-FAQ)
   * [Home](./Home)
   * [Checking Ownership and Permission Data in an NTFS Volume](./Checking-Ownership-and-Permission-Data-in-an-NTFS-Volume)
