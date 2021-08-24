@@ -98,7 +98,7 @@ Moreover, to prevent text editors from setting Linux-type permissions and overri
 The owner and group of a file are not defined by inheritance, they are defined as the owner and group of the process which creates the file. This requires translating the process parameters to a Windows user SID and a group SIDs as defined by the user mapping, with each user in the same primary group in Windows and Linux. When a needed mapping is not defined, the administrator SID is generally used instead.
 
 ## Mount Options
-The permission checks are enabled according to the options defined at mount time or compile time, as shown in the table. **uid** and **gid** need an integer argument, **fmask** and **dmask** need an octal argument and **permissions**, **acl** and **inherit** need no argument (see examples below and the [ntfs-3g manual](http://www.tuxera.com/community/ntfs-3g-manual/)).
+The permission checks are enabled according to the options defined at mount time or compile time, as shown in the table. **uid** and **gid** need an integer argument, **fmask** and **dmask** need an octal argument and **permissions**, **acl** and **inherit** need no argument (see examples below and the ntfs-3g manual).
 
 |File access checks|Conditions|
 |:---|:---|
