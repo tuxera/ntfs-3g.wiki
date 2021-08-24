@@ -102,7 +102,7 @@ Both the <a href="http://en.wikipedia.org/wiki/Master_boot_record">MBR</a> and t
 </details>
 
 <details><summary>WHY DO I GET “WARNING: DEFICIENT LINUX KERNEL DETECTED”?</summary>
-The message means that you have an old and unsafe Linux kernel which is prone to data loss.
+The message means that you are using an old Linux kernel which is prone to data loss.
 
 Please upgrade.
 </details>
@@ -254,35 +254,29 @@ Solution: Please the status information here.
 ## Windows CHKDSK
 <details><summary>WHY DOES CHKDSK REPORT “FREE SPACE MARKED AS ALLOCATED IN THE MFT BITMAP”?</summary>
 
-Chkdsk sometimes optimizes the NTFS layout and later finds its own bugs (for instance when an index root attribute is moved from extent MFT record to the base one). This is not a problem with NTFS-3G.
+Chkdsk sometimes optimizes the NTFS layout and later finds its own bugs (for instance when an index root attribute is moved from extent MFT record to the base one).
 
-Workaround: No need, this is a CHKDSK bug.
+This is not expected to happen anymore on clean partitions.
 
-Status: The latest NTFS-3G optimized NTFS index metadata layout.
 </details>
 
 <details><summary>WHY DOES CHKDSK REPORT “CLEANING UP XXX UNUSED …”?</summary>
 The typical detailed error messages are the following (XXX are numbers): Cleaning up XXX unused index entries from index $SII of file 0x9. Cleaning up XXX unused index entries from index $SDH of file 0x9. Cleaning up XXX unused security descriptors. These messages are part of an optimization process which is completely independent of NTFS-3G. Nothing to worry about them.
 
-Workaround: No need.
-
-Status: Not NTFS-3G problem.
 </details>
 
-<details><summary>WHY DOES CHKDSK REPORT “DELETING AN INDEX ENTRY FROM INDEX $O OF FILE 25”?</summary>
-These messages are part of the CHKDSK maintenance process and are independent of NTFS-3G. Nothing to worry about them.
+<details><summary>WHY DOES CHKDSK REPORT “DELETING EXTENDED ATTRIBUTE SET DUE TO THE PRESENCE OF REPARSE POINT...”?</summary>
+Before Windows 10, "Extended Attributes sets" (aka EA sets) were considered incompatible with "Reparse Points". This requirement has been dropped in Windows 10, but older versions of chkdsk still enforce it, leading to damaged metadata.
 
-Workaround: No need.
+When using an external disc on different Windows versions, always use the chkdsk from the latest version.
 
-Status: Not NTFS-3G problem.
 </details>
 
 <details><summary>WHY DOES CHKDSK REPORT “CORRECTING ERRORS IN THE UPPERCASE FILE”?</summary>
-Newer versions of Windows use the latest character table as defined by the Unicode consortium, and CHKDSK checks against the table defined on the system on which it is running. As a consequence a mismatch on the uppercase table is found when the table does not have the same version as the current system. This may have some visible consequence when listing files which have some very rare characters in their names.
+Newer versions of Windows use the latest character table as defined by the Unicode consortium, and chkdsk checks against the table defined on the system on which it is running. As a consequence a mismatch on the uppercase table is found when the table does not have the same version as the current system. However, since Windows 7, chkdsk accepts valid uppercase table defined for a different Windows version.
 
-Currently, mkntfs creates the same uppercase file as was defined by Windows Vista.
+Currently, mkntfs creates the same uppercase file as defined by Windows 10.
 
-Workaround: No need.
 </details>
 
 ## Miscellaneous
