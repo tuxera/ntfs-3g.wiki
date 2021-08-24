@@ -1,4 +1,4 @@
-## STABLE Version 2017.3.23AR.6 (February 1, 2021)
+## Stable Version 2017.3.23AR.6 (February 1, 2021)
 * Used kernel cacheing on read-only mounts or with lowntfs-3g
 * Avoided information leak when processing garbled compressed data
 * Defined option posix_nlink to compute a Posix compliant st_nlink
@@ -15,7 +15,7 @@
 * Enabled Creating special files the same way as WSL
 * Checked the locations of MFT and MFTMirr at startup
 
-## STABLE Version 2017.3.23AR.5 (April 1, 2020)
+## Stable Version 2017.3.23AR.5 (April 1, 2020)
 * Processed the request argument of ioctl() as unsigned
 * Accepted alternative recording of cluster size
 * Fixed a poorly sized string in ntfsinfo
@@ -24,7 +24,7 @@
 * Fixed object type returned in readdir() for reparse points
 * Exported the translations of Windows paths to current ones
 
-## STABLE Version 2017.3.23AR.4 (March 1, 2019)
+## Stable Version 2017.3.23AR.4 (March 1, 2019)
 * Fixed reporting an error when failed to build the mountpoint
 * Reverted accessing reparse directory through internal plugins
 * Cleaned object ids beyond the updated part
@@ -32,7 +32,7 @@
 * Returned a low level error when an ioctl fails
 * Truncated SSD trimming zones to granularity supported by the device
 
-## STABLE Version 2017.3.23AR.3 (September 1, 2018)
+## Stable Version 2017.3.23AR.3 (September 1, 2018)
 * Made sure log file buffers are properly aligned
 * Made reparse directories visible through internal plugins
 * Added an option to ntfscp to copy the modification time
@@ -43,7 +43,7 @@
 * Attempted mounting read-only after failed permission to read-write
 * Fixed collecting the label argument in mkntfs
 
-## STABLE Version 2017.3.23AR.2 (March 1, 2018)
+## Stable Version 2017.3.23AR.2 (March 1, 2018)
 * Made sure log file buffers are properly aligned
 * Checked log file blocks more recent than temporary ones
 * Processed redo log actions associated to undoing a CompensationlogRecord
@@ -55,7 +55,7 @@
 * Double-checked whether record 15 is an extent of MFT
 * Checked whether the device to mount was forced read-only
 
-## STABLE Version 2017.3.23AR.1 (October 1, 2017)
+## Stable Version 2017.3.23AR.1 (October 1, 2017)
 * Bypassed cluster allocation errors using --ignore-fs-check in ntfsclone
 * Upgraded ntfsrecover to support log files for Windows 10
 * Fixed the computation of highest_vcn when applying a runlist fixup
@@ -66,7 +66,7 @@
 * Logged falling back to mounting read-only
 * Fixed compiling on MacOSX (Erik Larsson)
 
-## STABLE Version 2017.3.23 (March 28, 2017)
+## Stable Version 2017.3.23 (March 28, 2017)
 * Changes to NTFS-3G:
   * Delegated processing of special reparse points to external plugins
   * Allowed kernel cacheing by lowntfs-3g when not using Posix ACLs
@@ -81,7 +81,7 @@
   * Denied creating/removing files from $Extend
   * Returned the size of locale encoded target as the size of symlinks
 
-## STABLE Version 2016.2.22 (March 21, 2016)
+## Stable Version 2016.2.22 (March 21, 2016)
 * Changes to NTFS-3G:
   * Write as much data as possible in compressed attribute pwrite
   * Fixed getting space for making an index non resident
@@ -107,7 +107,7 @@
   * New ntfsprogs tool: Included ntfsrecover to recover the updates committed by Windows (experimental)
   * Overall: Made a general cleanup of endianness types for easier checks
 
-## STABLE Version 2015.3.14 (March 31, 2015)
+## Stable Version 2015.3.14 (March 31, 2015)
 * Changes to NTFS-3G:
   * Fixed inserting a new ACL after wiping out by chkdsk
   * Fixed Windows-type inheritance
@@ -126,7 +126,7 @@
   * Implemented configure option –enable-quarantined for non functional utilities
   * Added manuals for ntfsdecrypt, ntfswipe, ntfstruncate and ntfsfallocate
 
-## STABLE Version 2014.2.15 (January 23, 2014)
+## Stable Version 2014.2.15 (January 23, 2014)
 * libntfs: added use of hd library to get the legacy BIOS geometry
 * libntfs: switched to /proc/mounts for checking existing mounts
 * libntfs: fixed usa checking by ntfsck on 4K sector disks
@@ -148,7 +148,7 @@
 * ntfsclone: ported to Windows
 * ntfsdecrypt: made compatible with libgrypt-1.6
 
-## STABLE Version 2013.1.13 (January 14, 2013)
+## Stable Version 2013.1.13 (January 14, 2013)
 * ntfs-3g: fixed returned files types in readdir()
 * ntfs-3g: force option ‘ro’ when mounting a read-only device
 * ntfs-3g: keep the name of a deleted file in place for easier undeletion
@@ -169,7 +169,7 @@
 * mkntfs: insert an $Info stream in $UpCase to comply with Windows 8
 * openindianas: merged OpenIndiana requirements into the driver and fuse-lite
 
-## STABLE Version 2012.1.15 (January 22, 2012)
+## Stable Version 2012.1.15 (January 22, 2012)
 * ntfs-3g: fixed device path canonicalization for use by devmapper
 * ntfs-3g: fixed setting DOS names when defined with lower-case chars
 * ntfs-3g: fixed attribute flags controlling recursive writes
@@ -236,7 +236,7 @@
 * library: enabled getting the sector size on FreeBSD and MacOSX
 * build: fixed “make libs” to only build libraries
 
-## STABLE Version 2011.4.12 (April 10, 2011)
+## Stable Version 2011.4.12 (April 10, 2011)
 * ntfs-3g: fixed possible wrong hole size when overwriting compressed data.
 * ntfs-3g: fixed listxattr() to environments with extended attributes.
 * ntfs-3g: fixed ENOSPC when making an index non-resident.
@@ -294,7 +294,7 @@
 * ntfsresize: new option –info-mb-only.
 * ntfsresize: new option –check.
 
-## STABLE Version 2011.1.15 (January 23, 2011)
+## Stable Version 2011.1.15 (January 23, 2011)
 * New: implemented fsync() and fsyncdir().
 * New: implemented the ‘sync’ mount option.
 * New: sanity check upcase table.
@@ -310,7 +310,7 @@
 * Fixed deleting files using ignore_case option.
 * Fixed allocated size when an attribute update causes unnamed data to be expelled.
 
-## STABLE Version 2010.10.2 (October 3, 2010)
+## Stable Version 2010.10.2 (October 3, 2010)
 * Fixed filename encoding when standard functions are not available.
 * Fixed checking mounted device status on some non-Linux platforms.
 * Fixed mounting with SELinux context.
@@ -318,7 +318,7 @@
 * Improved consistency checks of POSIX ACLs.
 * NTFS-3G manual update.
 
-## STABLE Version 2010.8.8 (August 8, 2010)
+## Stable Version 2010.8.8 (August 8, 2010)
 * New: Full, transparent, read-write compression support.
 * New: Two new mount options: compression and nocompression (default).
 * New: Introduced windows_names mount option to enforce only Windows names.
@@ -373,10 +373,10 @@
 * Fixed a possible crash when creating a stream.
 * Fixed all reported and found compressed write related bugs.
 
-## STABLE Version 2010.5.22 (May 31, 2010)
+## Stable Version 2010.5.22 (May 31, 2010)
 * Fixed build to create missing usermap and secaudit.
 
-## STABLE Version 2010.5.16 (May 16, 2010)
+## Stable Version 2010.5.16 (May 16, 2010)
 * Fixed a compilation issue with uClibc.
 * Fixed modifying the read-only flag on a directory.
 * Fixed a bug in ACL inheritance.
@@ -388,7 +388,7 @@
 * Fixed compiler warnings on OpenSolaris.
 * Fixed conditional code for self-test in secaudit.
 
-## STABLE Version 2010.3.6 (March 7, 2010)
+## Stable Version 2010.3.6 (March 7, 2010)
 * New: Support Object Identifiers which are used by Windows for shortcuts and caused CHKDSK warnings when the target was deleted.
 * New: Nanosecond resolution file timestamps support.
 * New: Selective file timestamp modification by utimensat(2).
@@ -411,12 +411,12 @@
 * New: More efficient UTF8/UTF16 translations.
 * Fix: Setting timestamp via extended attributes was not consistent between Windows and Linux view.
 
-## STABLE Version 2010.1.16 (January 16, 2010)
+## Stable Version 2010.1.16 (January 16, 2010)
 * Fix: Vista, Windows Server 2008 and Windows 7 couldn’t access a volume, file or directory if it had a non-resident TXF_DATA attribute despite being allowed by the NTFS $AttrDef attribute specification file. Solution is also available from Microsoft, please see KB974729. Upgrade is recommended!
 * Fix: NTFS-3G may crashed if a junction point referred to a non-ASCII filename.
 * Fix: Compilation errors on Mac OS X, OpenSolaris and openSUSE.
 
-## STABLE Version 2009.11.14 (November 15, 2009)
+## Stable Version 2009.11.14 (November 15, 2009)
 * New: Full file ownership and permissions support. The ownership and permissions of files are interoperable with Windows and conforms to the POSIX rules.
 * New: POSIX ACL support. The ACLs are an extension to ownership and permissions as defined in POSIX.
 * New: Optional Windows-type inheritance of ACLs.
@@ -449,12 +449,12 @@
 * New: Tools for managing ownership, permissions and ACLs: secaudit checks the integrity of ownership, permissions and ACL, usermap gives help to configure ownership.
 * Change: Performance optimizations. Frequently used data are cached to improve speed. Space allocation for fragmented and sparse files has been improved.
 
-## STABLE Version 2009.4.4 (April 2, 2009)
+## Stable Version 2009.4.4 (April 2, 2009)
 * Fix: Mount and system boot could hang if Linux kernel audit was enabled.
 * Fix: Volume could be potentially corrupted or the driver may crashed after a partial write or hardware error.
 * Fix: The driver could crash handling highly fragmented files.
 
-## STABLE Version 2009.3.8 (March 26, 2009)
+## Stable Version 2009.3.8 (March 26, 2009)
 * Fix: Some defragmenters reported NTFS-3G created directories unmovable.
 * Fix: The Windows NTFS file system checker, CHKDSK, may reported “free space marked as allocated in the master file table (MFT) bitmap”.
 * Fix: The driver may returned “No space left on device” error when there was still free space on the NTFS volume.
@@ -466,7 +466,7 @@
 * Change: Less disk space usage.
 * New: The version/-V command line option has been added.
 
-## STABLE Version 2009.2.1 (February 12, 2009) — Release Notes
+## Stable Version 2009.2.1 (February 12, 2009) — Release Notes
 * New: The ‘recover’ and ‘norecover’ mount options were introduced. The former option will cause the driver to recover and repair a corrupted or inconsistent NTFS volume if it’s possible. The default behaviour is ‘recover’.
 * Fix: The driver may crashed when it tried to read a highly fragmented file or directory which was either corrupted or it was unreadable due to a hardware error. Upgrade is recommended.
 * Fix: The driver incorrectly returned ‘Permission denied’ error message if a requested extended attribute namespace wasn’t supported.
@@ -474,7 +474,7 @@
 * Change: The user extended attribute namespace is supported by default on Linux.
 * Change: A volume having unclean journal file is recovered and mounted by default. The ‘norecover’ mount option can be used to disable this behavior.
 
-## STABLE Version 2009.1.1 (January 22, 2009) — Release Notes
+## Stable Version 2009.1.1 (January 22, 2009) — Release Notes
 * New: Built-in, transparent UTF-8 conversion support. This solves all the problems, described here, and even more with hidden and inaccessible filenames having national characters.
 * New: Support getting/setting the file creation timestamp on OS X.
 * Fix: An extended attribute got corrupted if the new attribute size was smaller than the original size.
@@ -487,19 +487,19 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Fix: Report an error if a filename can not be listed during reading a directory.
 * Change: The ‘locale=’ mount option is not used anymore for filename characterset conversion. Instead filenames are always converted to UTF-8.
 
-## STABLE Version 1.5130 (November 30, 2008) — Release Notes
+## Stable Version 1.5130 (November 30, 2008) — Release Notes
 * Fix: Reading a data storage with permanent or temporary physical damage, or a partial read(2) system call could result ignoring the low level hardware error and returning invalid data. Upgrade is recommended.
 
-## STABLE Version 1.5012 (October 12, 2008) — Release Notes
+## Stable Version 1.5012 (October 12, 2008) — Release Notes
 * Version 1.2926-RC is released unchanged as stable. The NTFS-3G driver is able for unlimited file and directory creation and removal as the result of 13 years continuous development with the help of hundreds of contributors over these years. Congratulations And Thank You To Everybody Who Made It Happen!
 
 ## TEST Version 1.2926-RC (September 19, 2008) — Release Notes
 * New: Support unlimited file and directory creation. Successfully tested the creation of 54 million (54,000,000) files in a single directory, besides the other test cases.
 
-## STABLE Version 1.2918 (September 18, 2008) — Release Notes
+## Stable Version 1.2918 (September 18, 2008) — Release Notes
 * Fix: A corrupted directory index entry could hang the driver instead of returning “I/O error”.
 
-## STABLE Version 1.2812 (August 15, 2008) — Release Notes
+## Stable Version 1.2812 (August 15, 2008) — Release Notes
 * Fix: The allocation size of an attribute may got corrupted if the attribute size change failed.
 * Fix: An MFT record could leak on big-endian CPUs if adding a new attribute failed.
 * Fix: The system log was flooded if a transparently compressed or encrypted file was tried to be updated repeatedly.
@@ -509,7 +509,7 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Change: The default compiler is gcc.
 * Change: Internal FUSE further shrank by 10%.
 
-## STABLE Version 1.2712 (July 12, 2008) — Release Notes
+## Stable Version 1.2712 (July 12, 2008) — Release Notes
 * Fix: A corrupted size directory or a directory over tens of million files may hang the driver. If NTFS-3G is compiled with an external FUSE library (non-default on Linux) then FUSE CVS is needed until FUSE 2.8.0 is released.
 * Fix: Removing alternate data streams and extended attributes leaked memory.
 * Fix: Mount could fail with some mount(8) utilities (e.g. busybox one) if the /etc/mtab file didn’t exist or was on a read-only file system. This fix should solve most of the “/bin/mount: invalid option -i” mount problems. If NTFS-3G is compiled with an external FUSE library (non-default on Linux) then FUSE CVS is needed until FUSE 2.8.0 is released.
@@ -517,7 +517,7 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Fix: Building the driver failed if the –prefix=/ configure option was used.
 * Fix: Driver compilation may failed with ‘PATH_MAX undeclared’ error message in some (cross)-compilation environments.
 
-## STABLE Version 1.2531 (May 29, 2008) — Release Notes
+## Stable Version 1.2531 (May 29, 2008) — Release Notes
 * Fix: Mount failed with “Invalid argument” error message if the mountpoint was a symlink. If NTFS-3G is compiled with an external FUSE library (non-default on Linux) then FUSE CVS is needed until FUSE 2.8.0 is released.
 * Fix: A corrupted directory could hang the driver.
 * Fix: Mount could hang if the block allocation map was corrupted.
@@ -528,10 +528,10 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * New: Support building the driver in a separate directory.
 * New: Added –enable-mount-helper configure option which installs /sbin/mount.ntfs-3g, so mount via mount(8) and /etc/fstab can work on Linux. The default is enabled on Linux and disabled on all other operating systems.
 
-## STABLE Version 1.2506 (May 6, 2008) — Release Notes
+## Stable Version 1.2506 (May 6, 2008) — Release Notes
 * Fix: In certain, rare circumstances, any area of the NTFS volume, except the NTFS boot sector, could get corrupted. The chance for this to happen is higher for close to full disk utilisation and using one of the more uncommon, less than 4096 byte cluster sizes. The cluster size is logged under the /var/logs directory usually in the ‘messages’ or ‘daemon.log’ log file, as the blksize mount parameter. All stable releases have this issue since version 1.328. Upgrade is strongly recommended from all NTFS-3G releases.
 
-## STABLE Version 1.2412 (April 12, 2008) — Release Notes
+## Stable Version 1.2412 (April 12, 2008) — Release Notes
 * Fix: The total file system depth was limited to 4095 characters by FUSE and trying to access files and directories deeper gave “No such file or directory” error. If NTFS-3G is compiled with an external FUSE library (non-default on Linux), then FUSE CVS is needed until FUSE 2.8.0 is released.
 * Fix: The symlink(2) system call failed or the size was truncated at modulo 256 if the old path was over 255 bytes.
 * Fix: Unprivileged mount may have been denied because supplementary groups were dropped too early as a security measure.
@@ -539,7 +539,7 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Fix: Updating hard link attributes was delayed by one second which resulted softwares seeing their file sizes and timestamps incorrectly during this time interval.
 * Fix: The ‘noatime’ mount option additionally and unconditionally was passed to FUSE.
 
-## STABLE Version 1.2310 (March 10, 2008) — Release Notes
+## Stable Version 1.2310 (March 10, 2008) — Release Notes
 * Fix: The driver crashed when one tried to open a non-existent file which had at least twice as long file name as the one allowed by the NTFS specification.
 * Fix: Windows CHKDSK may reported minor inconsistencies because the data and allocation size of some special purpose resident unnamed $DATA attribute in the index and inode FILE_NAME attributes could be incorrect.
 * Fix: Unprivileged mount failed if user had rights for everything except the FUSE device file.
@@ -547,7 +547,7 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Change: The rmdir(2) system call returns ENOTEMPTY instead of EEXIST because the GNOME glib library and the Nautilus file browser couldn’t handle the also standard EEXIST value which resulted an error message when for instance one tried to remove a directory containing files.
 * Change: The ‘dev’ and ‘suid’ mount options are the default from now on for root mounts, similarly as other file systems behave. These options are always denied for setuid-root and unprivileged mounts.
 
-## STABLE Version 1.2216 (February 16, 2008) — Release Notes
+## Stable Version 1.2216 (February 16, 2008) — Release Notes
 * Fix: File and directory removal, rename and move may have been denied with an “Operation not supported” error message.
 * Fix: Setuid-root ntfs-3g had a local root exploit and other security problems. From now on unprivileged mounts of block devices are possible only with using the integrated FUSE library (default on Linux) which has no known security problem.
 * Fix: Unprivileged unmount didn’t always work.
@@ -555,7 +555,7 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * New: Added ‘remove_hiberfile’ mount option to be able to read/write mount hibernated volumes for recovery and troubleshooting purposes.
 * Change: Keep shrinking driver size.
 
-## STABLE Version 1.2129 (January 29, 2008) — Release Notes
+## Stable Version 1.2129 (January 29, 2008) — Release Notes
 * Version 1.2125-RC is released unchanged as stable.
 
 ## TEST Version 1.2125-RC (January 24, 2008) — Release Notes
@@ -573,7 +573,7 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Change: Use ‘make install-strip’ instead of ‘make strip’.
 * Fix: The SIGTERM signal may caused deadlock which could block for instance the shutdown process. If NTFS-3G is used with an external FUSE library, which is not the default, then FUSE 2.7.2 package is required.
 
-## STABLE Version 1.1120 (November 20, 2007) — Release Notes
+## Stable Version 1.1120 (November 20, 2007) — Release Notes
 * Fix: Successful hard link removal may reported “Input/Output error”.
 * Fix: Listing the content of a single directory having over 600,000 files and subdirectories may returned “Input/Output error” or truncated directory listing.
 * Fix: The atime mount option didn’t work.
@@ -581,13 +581,13 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Change: 10-20% write performance improvement.
 * New: relatime support was added and made the default file access time update method.
 
-## STABLE Version 1.1104 (November 4, 2007) — Release Notes
+## Stable Version 1.1104 (November 4, 2007) — Release Notes
 * Fix: Reads over the end of a file could return “invalid argument” error using recent kernels. This problem may have caused Thunderbird to hang.
 * Fix: Some versions of the gcc compiler have crashed during compilation.
 * Fix: The utimes(2) system call may incorrectly updated the last status change filestamp.
 * Change: The ntfs.streams.list extended attribute enumerates Alternate Data Streams (ADS) ‘\0’ separated.
 
-## STABLE Version 1.1030 (October 29, 2007) — Release Notes
+## Stable Version 1.1030 (October 29, 2007) — Release Notes
 * Fix: big-endian problems exposed by the NTFS-3G Test Suite.
 * Fix: free space calculation may was wrong for >1 TB volumes.
 * Fix: some faulty Thunderbird versions caused system log flooding.
@@ -595,14 +595,14 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Fix: logging improvements.
 * Fix: many other minor fixes.
 
-## STABLE Version 1.1004 (October 4, 2007) — Release Notes
+## Stable Version 1.1004 (October 4, 2007) — Release Notes
 * Fix: unwritten sparse file regions could get corrupted if the end of a write wasn’t aligned to cluster boundary. Sparse files are very rarely used, most typically by bittorent clients.
 * Fix: creation of read-only files failed.
 * Change: free inode calculation was CPU intensive during write activity. This could reduce write performance when millions of files are used if a file manager or desktop applet regularly polled for disk space usage. Now the statfs() system call is constant time.
 * Change: file creation performance is improved by 40-80%.
 * Change: smart directory traversal is 20-200% faster for disk based and 300-600% faster for memory cache based traversals.
 
-## STABLE Version 1.913 (September 13, 2007) — Release Notes
+## Stable Version 1.913 (September 13, 2007) — Release Notes
 * Fix: hibernation check was too rigid and mount was refused in read/write mode unnecessarily in some cases.
 * Change: free disk space calculation was highly CPU intensive during write activity. This could reduce write performance severely, especially for huge volumes if a file manager or desktop applet regularly polled for disk space usage. Now the calculation is constant time, around only 10 microseconds on a typical desktop, and it’s completely independent of the volume size.
 * All performance improvements are included unchanged from the 1.910-RC test release. Please see those details below.
@@ -612,13 +612,13 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Change: improved the performance of writing multi-GB size files, particularly after the creation of many thousands of other files. Previous disk space defragmentation is highly advised for the best possible speed. File level defragmentation is not enough.
 * Change: improved concurrent write performance.
 
-## STABLE Version 1.826 (August 26, 2007) — Release Notes
+## Stable Version 1.826 (August 26, 2007) — Release Notes
 * Fix: utime() also updated the timestamp of the parent directory but it shouldn’t have (rsync, backup tool problems).
 * Fix: ignore the “volume dirty” bit because its real meaning is “check the volume”. The fact of the real dirtiness is stored in the NTFS logfile which is already checked for.
 * Fix: compilation failed with glibc 2.7.
 * New: the –disable-library ‘configure’ option can be used not to install but link libntfs-3g into the ntfs-3g binary. This decreases the binary size by about 10-15% and increases performance by about 2-5%.
 
-## STABLE Version 1.810 (August 10, 2007) — Release Notes
+## Stable Version 1.810 (August 10, 2007) — Release Notes
 * Fix: file rename may updated the modification time of some files and directories which caused some backup tools, like rsync, not to preserve always this timestamp.
 * Fix: unmount (fusermount -u) was denied for an unprivileged user who was allowed to mount a block device. FUSE 2.7.0+ user space package is required for the full fix.
 * Fix: the driver could hang if there wasn’t enough memory during reading a large directory
@@ -628,14 +628,14 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Change: manual update, added Windows filename compatibility section.
 * Change: lots of logging improvements.
 
-## STABLE Version 1.710 (July 10, 2007) — Release Notes
+## Stable Version 1.710 (July 10, 2007) — Release Notes
 * Fix: move, rename and hard link could return “input/output error”.
 * Fix: very rare, recoverable directory corruption.
 * Fix: portability improvements.
 * Change: more troubleshooting hints if a volume can’t be mounted.
 * Change: logging improvements.
 
-## STABLE Version 1.616 (June 17, 2007) — Release Notes
+## Stable Version 1.616 (June 17, 2007) — Release Notes
 * Version 1.612-RC is released as stable.
 
 ## TEST Version 1.612-RC (June 12, 2007) Release Notes
@@ -648,13 +648,13 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Fix: syslog messages didn’t show the low level error detail.
 * Fix: compilation improvements on Mac OS X and NetBSD.
 
-## STABLE Version 1.516 (May 16, 2007) — Release Notes
+## Stable Version 1.516 (May 16, 2007) — Release Notes
 * Fix: Linux security exploit if ntfs-3g was setuid and the FUSE kernel driver wasn’t loaded yet during mount.
 
-## STABLE Version 1.417 (April 16, 2007) — Release Notes
+## Stable Version 1.417 (April 16, 2007) — Release Notes
 * Fix: mount failed if the -v (verbose) command line option was passed by mount(8).
 
-## STABLE Version 1.416 (April 16, 2007) — Release Notes
+## Stable Version 1.416 (April 16, 2007) — Release Notes
 * Fix: parsing of the first mount option could fail in the 1.411-RC test release.
 
 ## TEST Version 1.411-RC (April 11, 2007) — Release Notes
@@ -666,7 +666,7 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * Fix: multiply -o options weren’t allowed (FreeBSD’s mount(8) requires this).
 * Fix: don’t try to run Linux specific code on non-Linux OSes.
 
-## STABLE Version 1.328 (March 28, 2007) — Release Notes
+## Stable Version 1.328 (March 28, 2007) — Release Notes
 * Change: document and release version update to stable status.
 
 ## TEST Version 1.320-RC (March 20, 2007) — Release Notes
@@ -676,7 +676,7 @@ TEST Version 1.5222-RC (December 22, 2008) — Release Notes
 * New: use the ‘nonempty’ FUSE mount option by default, so the driver behaves as the in-kernel file systems.
 * New: –disable-ldconfig configure option.
 
-## STABLE Version 1.0 (February 21, 2007) — Release Notes
+## Stable Version 1.0 (February 21, 2007) — Release Notes
 * Change: document and release version update to stable status.
 
 ## TEST Version 0.20070207-RC1: — Release Notes
