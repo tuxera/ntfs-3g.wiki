@@ -73,7 +73,7 @@ ntfssecaudit -vv file-created-on-Windows | grep ':dec'
 A very basic utility [ntfsusermap](Using-ntfsusermap-to-Build-a-User-Mapping-File) has also been developped to build a mapping file either on Windows or on Linux.
 
 ## Using as a POSIX ACL
-Two drafts on ACL features ([IEEE 1003.1e/2c](http://users.suse.com/%7Eagruen/acl/posix/Posix_1003.1e-990310.pdf)) have been defined by a POSIX working group. Though they never became standards, some Linux distributions have them integrated out of the box over ext2/ext3/ext4 file systems (Fedora, Ubuntu, Suse and others), but non-Linux systems (FreeBSD, OpenIndiana, etc.) do not support them. The POSIX ACLs make it possible to grant access rights for reading, writing and executing to any designated user or group, thus providing a better control on access to files in complex situations.
+Two drafts on ACL features ([IEEE 1003.1e/2c](https://ia902800.us.archive.org/30/items/posix_1003.1e-990310/posix_1003.1e-990310.pdf)) have been defined by a POSIX working group. Though they never became standards, some Linux distributions have them integrated out of the box over ext2/ext3/ext4 file systems (Fedora, Ubuntu, Suse and others), but non-Linux systems (FreeBSD, OpenIndiana, etc.) do not support them. The POSIX ACLs make it possible to grant access rights for reading, writing and executing to any designated user or group, thus providing a better control on access to files in complex situations.
 
 When this mode is used, permissions to access a file can be defined for several groups, and extra mapping lines may be used to define mappings for a few standard Windows groups. To be useful, the Linux users have to be put into **secondary** groups which should be mirrors of the group they are into on Windows.
 ```
