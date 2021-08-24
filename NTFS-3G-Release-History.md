@@ -1,11 +1,11 @@
-## Stable Version 2017.3.23AR.6 (Feb 1, 2021)
+## STABLE Version 2017.3.23AR.6 (February 1, 2021)
 * Used kernel cacheing on read-only mounts or with lowntfs-3g
 * Avoided information leak when processing garbled compressed data
 * Defined option posix_nlink to compute a Posix compliant st_nlink
 * Recovered space when an index root is shortened
-* Replaced ENODATA with ENOATTR in xattrs functions for macos (Erik Larsson)
-* Added support for 'position' argument in macOS xattr functions (Erik Larsson)
-* Changed default xattr access method to 'openxattr' for macOS builds (Erik Larsson)
+* Replaced ENODATA with ENOATTR in xattrs functions for macOS
+* Added support for 'position' argument in macOS xattr functions
+* Changed default xattr access method to 'openxattr' for macOS builds
 * Allowed redefining the target location of the ntfsprogs tools
 * Fixed updating the allocated size when attribute lies in an extent
 * Enabled actions on directories in reparse plugins
@@ -15,7 +15,7 @@
 * Enabled Creating special files the same way as WSL
 * Checked the locations of MFT and MFTMirr at startup
 
-## STABLE Version 2017.3.23AR.5 (Apr 1, 2020)
+## STABLE Version 2017.3.23AR.5 (April 1, 2020)
 * Processed the request argument of ioctl() as unsigned
 * Accepted alternative recording of cluster size
 * Fixed a poorly sized string in ntfsinfo
@@ -24,7 +24,7 @@
 * Fixed object type returned in readdir() for reparse points
 * Exported the translations of Windows paths to current ones
 
-## STABLE Version 2017.3.23AR.4 (Mar 1, 2019)
+## STABLE Version 2017.3.23AR.4 (March 1, 2019)
 * Fixed reporting an error when failed to build the mountpoint
 * Reverted accessing reparse directory through internal plugins
 * Cleaned object ids beyond the updated part
@@ -32,7 +32,7 @@
 * Returned a low level error when an ioctl fails
 * Truncated SSD trimming zones to granularity supported by the device
 
-## STABLE Version 2017.3.23AR.3 (Sep 1, 2018)
+## STABLE Version 2017.3.23AR.3 (September 1, 2018)
 * Made sure log file buffers are properly aligned
 * Made reparse directories visible through internal plugins
 * Added an option to ntfscp to copy the modification time
@@ -43,7 +43,7 @@
 * Attempted mounting read-only after failed permission to read-write
 * Fixed collecting the label argument in mkntfs
 
-## STABLE Version 2017.3.23AR.2 (Mar 1, 2018)
+## STABLE Version 2017.3.23AR.2 (March 1, 2018)
 * Made sure log file buffers are properly aligned
 * Checked log file blocks more recent than temporary ones
 * Processed redo log actions associated to undoing a CompensationlogRecord
@@ -55,7 +55,7 @@
 * Double-checked whether record 15 is an extent of MFT
 * Checked whether the device to mount was forced read-only
 
-## STABLE Version 2017.3.23AR.1 (Oct 1, 2017)
+## STABLE Version 2017.3.23AR.1 (October 1, 2017)
 * Bypassed cluster allocation errors using --ignore-fs-check in ntfsclone
 * Upgraded ntfsrecover to support log files for Windows 10
 * Fixed the computation of highest_vcn when applying a runlist fixup
