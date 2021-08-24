@@ -21,7 +21,7 @@ Typing **ntfssecaudit** with no args will display a summary of available options
 When acting on a directory or volume, the command may produce a lot of information. It is therefore advisable to redirect the output to a file or pipe it to a text editor for examination.
 
 ## Windows version
-The Windows version of ntfssecaudit is available in the [zip compressed file](https://github.com/tuxera/ntfs-3g/wiki#downloads) of ntfsprogs tools for Windows. You first have to unzip the file into some directory and you only need the files **ntfssecaudit.exe** and **libntfs.dll**. The source file is available in the ntfs-3g_ntfsprogs tarball and **advanced-ntfs-3g.md5** file on the download page can be used to check its authenticity. They do not require ntfs-3g to be installed.
+The Windows version of ntfssecaudit is available in the [zip compressed file](https://jp-andre.pagesperso-orange.fr/advanced-ntfs-3g.html#download) of ntfsprogs tools for Windows. You first have to unzip the file into some directory and you only need the files **ntfssecaudit.exe** and **libntfs.dll**. The source file is available in the ntfs-3g_ntfsprogs tarball and **advanced-ntfs-3g.md5** file on the download page can be used to check its authenticity. They do not require ntfs-3g to be installed.
 
 On Windows, files and directories designate (implicitly or explicitly) the volume they belong to. Hence, usually, the command has no argument to designate the volume. A single file or directory may be acted upon (wildcards not supported) and, if its name has spaces or special characters, it has to be enclosed in quotes.
 
