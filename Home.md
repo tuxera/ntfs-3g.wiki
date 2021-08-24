@@ -1,4 +1,4 @@
-# ![](https://raw.githubusercontent.com/wiki/tuxera/ntfs-3g/images/ntfs-3g-tiny.gif) NTFS-3G
+# NTFS-3G
 
 The NTFS-3G driver is an open source, freely available read/write NTFS driver for Linux, FreeBSD, macOS, NetBSD, OpenIndiana, QNX and Haiku. It provides safe and fast handling of the Windows XP, Windows Server 2003, Windows 2000, Windows Vista, Windows Server 2008, Windows 7, Windows 8, Windows Server 2012, Windows Server 2016, Windows 10 and Windows Server 2019 NTFS file systems.
 
