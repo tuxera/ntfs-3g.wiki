@@ -104,9 +104,9 @@ Since ntfs-3g-2016.2.22AR.1, plugins may be used to benefit from some features d
 
 [OneDrive](https://blogs.windows.com/windowsexperience/2017/06/13/onedrive-files-demand-now-available-windows-insiders/) is a pseudo-volume used by Windows 8.1 and 10 for storing files on the cloud, with the files marked as "always keep on this device" also stored locally. Only these local copies can be accessed by ntfs-3g and there is no synchronization with the cloud copy. The synchronization of updated files can however be done subsequently when rebooted to Windows. Actions on directories (such as creating, deleting or renaming a file) are currently not allowed.
 
-The plugins for reading system compressed or deduplicated files are available on the [download page](https://github.com/tuxera/ntfs-3g/wiki#downloads). Creating or updating such files are not supported, only normal files can be created and updated.
+The plugins for reading system compressed or deduplicated files are available on the [download page](https://jp-andre.pagesperso-orange.fr/advanced-ntfs-3g.html#download). Creating or updating such files are not supported, only normal files can be created and updated.
 
-The plugin for accessing OneDrive files is also available of the [download page](https://github.com/tuxera/ntfs-3g/wiki#downloads). It can only be used since ntfs-3g-2017.3.23AR.4. Files with a local copy can be read and updated, but not created or deleted.
+The plugin for accessing OneDrive files is also available of the [download page](https://jp-andre.pagesperso-orange.fr/advanced-ntfs-3g.html#download). It can only be used since ntfs-3g-2017.3.23AR.4. Files with a local copy can be read and updated, but not created or deleted.
 
 When reporting an issue about an unsupported reparse point, please post the output of the commands below:
 ```bash
