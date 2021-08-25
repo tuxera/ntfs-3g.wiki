@@ -1,6 +1,6 @@
 When you install the security support in ntfs-3g for the first time, you have to define the mapping of Windows accounts to Linux logins for every user who owns files which should be visible from both Windows and Linux. ntfsusermap is a basic utility to help you in doing that, it is available for both systems with a few differences.
 
-This makes it possible for users to have the same rights on NTFS files whether they access them from Windows or Linux. However, if there are several users, they must be *grouped the same way on both systems*. If the users are in same Windows group, they also have to be put in the same Linux primary group, otherwise access restrictions to files set up on Linux will not apply the same way on Windows, and conversely.
+This makes it possible for users to have the same rights on NTFS files whether they access them from Windows or Linux. However, if there are several users, they must be **grouped the same way on both systems**. If the users are in same Windows group, they also have to be put in the same Linux primary group, otherwise access restrictions to files set up on Linux will not apply the same way on Windows, and conversely.
 
 ## Windows version
 
