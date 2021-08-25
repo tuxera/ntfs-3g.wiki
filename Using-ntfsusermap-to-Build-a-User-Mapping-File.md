@@ -61,7 +61,7 @@ If the file belongs to a user who has a Windows and a Linux account, enter the a
 
 The resulting mapping file is written on file **UserMapping** in the current directory. For the file to be usable, first mount the volume, then copy **UserMapping** to **/.NTFS-3G/UserMapping** in the mounted directory, then unmount the volume and mount it again.
 
-## No data sharing
+## No data sharing with Windows users
 If your NTFS volume is to be used on Linux only, with no connection to any Windows system, you can use your favorite random number generator to generate your SID. Just copy the pattern below, replace the digits in **last** by a number above 1000 and t**he three before that one** by a sequence of numbers not greater than 4294967295.
 
 ```
