@@ -33,11 +33,15 @@ usermod -aG ntfsuser allowed-user
 The setuid-root ntfs-3g driver applies the principle of least privilege during its lifetime as a safety measure.
 </details>
 
-<details><summary>WHY DOES NTFS-3G REPEATEDLY WANT WINDOWS FULLY SHUT DOWN?</summary>
+<details><summary>WHY DOES NTFS-3G MOUNT MY PARTITION READ-ONLY?</summary>
+
+**Alternately: Why does ntfs-3g repeatedly want Windows fully shut down?**
 
 When Windows 8 (or a subsequent Windows version) is restarted using its fast restarting feature, part of the metadata of all mounted partitions on internal disks is restored to the state it was at the previous closing down. As a consequence, changes made on Linux may be lost. This can happen on any NTFS partition on an internal disk when leaving Windows by selecting "Shut down" or "Sleep". Leaving Windows by selecting "Restart" is apparently safe.
 
-To avoid any loss of data, be sure the fast restarting of Windows is disabled. This can be achieved by issuing as an administrator the command:
+To avoid any loss of data, NTFS-3G forces the read-only mode while mounting.
+
+To get the read-write mode after Windows shut down, make sure the fast restarting of Windows is disabled. This can be achieved by issuing as an administrator the command:
 ```
 powercfg /h off
 ```
