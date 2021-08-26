@@ -67,8 +67,6 @@ A simple way to determine the SIDs, is to apply [ntfssecaudit](Checking-Ownershi
 ```
 # with ntfssecaudit version >= 1.4.0
 ntfssecaudit -u file-created-on-Windows
-# with an older ntfssecaudit (version >= 1.3.22)
-ntfssecaudit -vv file-created-on-Windows | grep ':dec'
 ```
 A very basic utility [ntfsusermap](Using-ntfsusermap-to-Build-a-User-Mapping-File) has also been developped to build a mapping file either on Windows or on Linux.
 
@@ -91,11 +89,13 @@ As a consequence, administration of complex rights should always be done on the 
 The POSIX ACL features are released as a disabled compile-time option in source tarballs. The option is not activated in the compiled versions. They can be enabled by defining the option **--enable-posix-acls** in the **configure** command.
 
 ## Applying Windows-type inheritance
-The **inherit** mount option can be used to force the use of Windows rules when creating files. In such situation a _newly created_ file or directory gets its permissions from its parent directory, and the initial permissions defined from Linux are ignored. This deviates from Linux rules, but provides a better compatibility with Windows. The most obvious difference is that new files are created with execute permissions on Windows, which is usually not the case on Linux.
+The **inherit** mount option can be used to force the use of Windows rules when creating files. In such situation a _newly created_ file or directory gets its permissions from its parent directory, and the initial permissions defined from Linux are ignored. This deviates from Linux rules, but provides a better compatibility with Windows. The most obvious difference is that new files are created with execute permissions on Windows, which is usually not the case and even discouraged on Linux.
 
 Moreover, to prevent text editors from setting Linux-type permissions and overriding inheritance rules when they update a file or create a backup one, permissions cannot be changed through **chmod**, **chown**, **chgrp** or **setfacl**.
 
 The owner and group of a file are not defined by inheritance, they are defined as the owner and group of the process which creates the file. This requires translating the process parameters to a Windows user SID and a group SIDs as defined by the user mapping, with each user in the same primary group in Windows and Linux. When a needed mapping is not defined, the administrator SID is generally used instead.
+
+These differences in behavior make the option "inherit" not suitable and discouraged in most situations.
 
 ## Mount Options
 The permission checks are enabled according to the options defined at mount time or compile time, as shown in the table. **uid** and **gid** need an integer argument, **fmask** and **dmask** need an octal argument and **permissions**, **acl** and **inherit** need no argument (see examples below and the ntfs-3g manual).
