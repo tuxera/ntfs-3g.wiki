@@ -2,7 +2,7 @@
 0. [Introduction](#introduction)
 1. [Directory Junctions](#directory-junctions)
 2. [Volume Junctions](#volume-junctions)
-3. [Symbolic Links defined since Vista](#symbolic-links-defined-since-vista)
+3. [Symbolic Links](#symbolic-links-defined-since-vista)
 4. [Other Types of Reparse Points](#other-types-of-reparse-points)
 
 ## Introduction
@@ -78,8 +78,8 @@ The way to make a volume junction appear like a symbolic link is also to define 
 
 For instance, a volume junction in **C:\Users\Tom\Data** defined as **\\?\Volume{[ID]}\** meaning a USB key which mounts in **/media/TomData** in Linux, will be seen in **/Vista/Users/Tom/Data** as a symbolic link to **../../.NTFS-3G/Volume{[ID]}** which is expected to be defined as a symbolic link to **/media/TomData**. Of course plugging in another USB key with a different label can only be done if the definition is adjusted.
 
-## Symbolic Links defined since Vista
-A _symbolic link_, as created by Windows, is much similar to a directory junction, but unlike a directory junction it can point to a file or a remote network file or directory. The target may be defined as a path relative to the symbolic link position, or an absolute path in the current volume or another one. Also note that symbolic links to files are different from symbolic links to directories and the target must match the definition.
+## Symbolic Links
+A _symbolic link_, as created by Windows (since Vista), is much similar to a directory junction, but unlike a directory junction it can point to a file or a remote network file or directory. The target may be defined as a path relative to the symbolic link position, or an absolute path in the current volume or another one. Also note that symbolic links to files are different from symbolic links to directories and the target must match the definition.
 
 If the target is defined as an absolute path, it is processed like a directory junction:
 * if no drive letter is present in the target definition, an attempt is made to translate the path to a case-sensitive one in the current volume,
