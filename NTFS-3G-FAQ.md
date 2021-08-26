@@ -51,7 +51,7 @@ powercfg /h off
 
 NTFS uses a “reparse point” feature to trigger advanced features. The most common ones are junctions and symlinks which ntfs-3g translates to Posix style symlinks. A few other reparse point types can be interpreted by ntfs-3g provided a specific plugin is installed. Currently these are files deduplicated by Windows Server 2012 and compressed system files used by Windows 10, which can both be read since ntfs-3g-2016.2.22AR.1
 
-When ntfs-3g provides no support for some reparse point type, it is displayed as a symlink to “unsupported reparse point”.
+When ntfs-3g provides no support for some reparse point type, it is displayed as a symlink to [“Unsupported reparse point”](Junctions-Points,-Symbolic-Links-and-Reparse-Points).
 </details>
 
 ## Usage
