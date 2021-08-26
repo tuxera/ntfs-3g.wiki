@@ -112,7 +112,10 @@ Please upgrade.
 </details>
 
 <details><summary>WHY HAVE CHMOD AND CHOWN NO EFFECT?</summary>
-By default files on NTFS are owned by root with full access to everyone and new files are written that way to the device. To get standard per-file protection you should mount with the [“permissions”](File-Ownership-and-Permissions#mount-options) option. Moreover, if you want the permissions to be interoperable with a specific Windows configuration, you have to [map the users](File-Ownership-and-Permissions#mapping-the-users). [map the users](https://github.com/tuxera/ntfs-3g/wiki/File-Ownership-and-Permissions#mapping-the-users)
+
+By default files on NTFS are owned by root with full access to everyone and new files are written that way to the device.
+
+To get standard per-file protection you should mount with the [“permissions”](File-Ownership-and-Permissions#mount-options) option. Moreover, if you want the permissions to be interoperable with a specific Windows configuration, you have to [map the users](File-Ownership-and-Permissions#mapping-the-users).
 
 You can also force some user or group to appear as owning all files, but then you cannot change the ownership of some file. Besides, new files are still written to disk as owned by root with full access to everybody.
 
