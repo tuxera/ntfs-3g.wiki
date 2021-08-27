@@ -1,8 +1,11 @@
 ## NTFS-3G - Third Generation Read/Write NTFS Driver
 ```
 ntfs-3g [-o option[,...]] volume mount_point
+or
 mount -t ntfs-3g [-o option[,...]] volume mount_point
+or
 lowntfs-3g [-o option[,...]] volume mount_point
+of
 mount -t lowntfs-3g [-o option[,...]] volume mount_point
 ```
 ## GENERAL DESCRIPTION
@@ -288,18 +291,10 @@ umount /mnt/windows
 ## EXIT CODES
 To facilitate the use of the ntfs-3g driver in scripts, an exit code is returned to give an indication of the mountability status of a volume. Value 0 means success, and all other ones mean an error. The unique error codes are documented in the ntfs-3g.probe (8) manual page.
 ## KNOWN ISSUES
-Please see
-http://www.tuxera.com/support/
-for common questions and known issues. If you would find a new one in the latest release of the software then please send an email describing it in detail. You can contact the development team on the 
-ntfs\-3g\-devel@lists.sf.net address.
+Please see the [NTFS 3G FAQ](./NTFS-3G-FAQ) for common questions and known issues. If you would find a new one in the latest release of the software then please post an [ntfs-3g issue](https://github.com/tuxera/ntfs-3g/issues) describing it in detail so that the development team can be aware and take care of it. 
 ## AUTHORS
-.B ntfs-3g
-was based on and a major improvement to ntfsmount and libntfs which were written by Yura Pakhuchiy and the Linux-NTFS team. The improvements were made, the ntfs-3g project was initiated and currently led by long time Linux-NTFS team developer Szabolcs Szakacsits (szaka@tuxera.com).
+ntfs-3g was based on and a major improvement to ntfsmount and libntfs which were written by Yura Pakhuchiy and the Linux-NTFS team. The improvements were made, the ntfs-3g project was initiated and currently led by long time Linux-NTFS team developer Szabolcs Szakacsits.
 ## THANKS
-Several people made heroic efforts, often over five or more years which resulted the ntfs-3g driver. Most importantly they are Anton Altaparmakov, Jean-Pierre André, Richard Russon, Szabolcs Szakacsits, Yura Pakhuchiy, Yuval Fledel, and the author of the groundbreaking FUSE filesystem development framework, Miklos Szeredi.
+Several people made heroic efforts, often over five or more years which resulted the ntfs-3g driver. Most importantly they are Anton Altaparmakov, Jean-Pierre André, Erik Larsson, Richard Russon, Szabolcs Szakacsits, Yura Pakhuchiy, Yuval Fledel, and the author of the groundbreaking FUSE filesystem development framework, Miklos Szeredi.
 ## SEE ALSO
-.BR ntfs-3g.probe (8),
-.BR ntfsprogs (8),
-.BR attr (5),
-.BR getfattr (1)
-[linux@optiplex ntfs]$ 
+ntfs-3g.probe (8), ntfsprogs (8), attr (5), getfattr (1)
