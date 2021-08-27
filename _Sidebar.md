@@ -1,6 +1,7 @@
 ![](https://raw.githubusercontent.com/wiki/tuxera/ntfs-3g/images/ntfs-3g-small.gif)
   * [NTFS 3G FAQ](./NTFS-3G-FAQ)
   * [Home](./Home)
+  * [Manual](./Manual)
   * [Checking Ownership and Permission Data in an NTFS Volume](./Checking-Ownership-and-Permission-Data-in-an-NTFS-Volume)
   * [File Ownership and Permissions](./File-Ownership-and-Permissions)
   * [Junctions Points, Symbolic Links and Reparse Points](./Junctions-Points,-Symbolic-Links-and-Reparse-Points)
