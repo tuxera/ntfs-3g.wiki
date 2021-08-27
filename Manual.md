@@ -52,54 +52,54 @@ Named data streams act like normal files, so you can read from them, write to th
 Below is a summary of the options that ntfs-3g accepts.
 
 <details>
-<summary> acl</summary>
+<summary>acl</summary>
 Enable setting Posix ACLs on created files and use them for access control. This option is only available on specific builds. It is set by default when a user mapping file is present and the **permissions** mount option is not set.
 </details>
 
 <details>
-<summary> allow_other</summary>
+<summary>allow_other</summary>
 This option overrides the security measure restricting file access to the user mounting the filesystem. This option is only allowed to root, but this restriction can be overridden by the **user_allow_other** option in the /etc/fuse.conf file.
 </details>
 
 <details>
-<summary> atime, noatime, relatime</summary>
+<summary>atime, noatime, relatime</summary>
 The **atime** option updates inode access time for each access.
 The **noatime** option disables inode access time updates which can speed up file operations and prevent sleeping (notebook) disks spinning up too often thus saving energy and disk lifetime.
 The **relatime** option is very similar to **noatime**. It updates inode access times relative to modify or change time. The access time is only updated if the previous access time was earlier than the current modify or change time. Unlike **noatime** this option doesn't break applications that need to know if a file has been read since the last time it was modified. This is the default behaviour.
 </details>
 
 <details>
-<summary> big_writes</summary>
+<summary>big_writes</summary>
 This option prevents fuse from splitting write buffers into 4K chunks, enabling big write buffers to be transferred from the application in a single step (up to some system limit, generally 128K bytes).
 </details>
 
 <details>
-<summary> compression</summary>
+<summary>compression</summary>
 This option enables creating new transparently compressed files in directories marked for compression. A directory is marked for compression by setting the bit 11 (value 0x00000800) in its Windows attribute. In such a directory, new files are created compressed and new subdirectories are themselves marked for compression. The option and the flag have no effect on existing files. Currently this is the default option.
 </details>
 
 <details>
-<summary> debug</summary>
+<summary>debug</summary>
 Makes ntfs-3g (or lowntfs-3g) to print a lot of debug output from libntfs-3g and FUSE.
 </details>
 
 <details>
-<summary> delay_mtime[=value]</summary>
+<summary>delay_mtime[=value]</summary>
 Only update the file modification time and the file change time of a file when it is closed or when the indicated delay since the previous update has elapsed. The argument is a number of seconds, with a default value of 60. This is mainly useful for big files which are kept open for a long time and written to without changing their size, such as databases or file system images mounted as loop.
 </details>
 
 <details>
-<summary>I dmask=value</summary>
+<summary>dmask=value</summary>
 Set the  bitmask of the directory permissions that are not present. The value is given in octal. The default value is 0 which means full access to everybody.
 </details>
 
 <details>
-<summary> efs_raw</summary>
+<summary>efs_raw</summary>
 This option should only be used in backup or restore situation. It changes the apparent size of files and the behavior of read and write operation so that encrypted files can be saved and restored without being decrypted. The user.ntfs.efsinfo extended attribute has also to be saved and restored for the file to be decrypted.
 </details>
 
 <details>
-<summary>fmask= value</summary>
+<summary>fmask=value</summary>
 Set the  bitmask of the file permissions that are not present. The value is given in octal. The default value is 0 which means full access to everybody.
 </details>
 
