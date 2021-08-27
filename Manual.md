@@ -1,25 +1,24 @@
-## NTFS-3G - Third Generation Read/Write NTFS Driver
-```
-ntfs-3g [-o option[,...]] volume mount_point
-or
-mount -t ntfs-3g [-o option[,...]] volume mount_point
-or
-lowntfs-3g [-o option[,...]] volume mount_point
-of
-mount -t lowntfs-3g [-o option[,...]] volume mount_point
-```
 ## GENERAL DESCRIPTION
 ntfs-3g is an NTFS driver, which can create, remove, rename, move files, directories, hard links, and streams; it can read and write files, including streams, sparse files and transparently compressed files; it can handle special files like symbolic links, devices, and FIFOs; moreover it provides standard management of file ownership and permissions, including POSIX ACLs.
 
-It comes in two variants ntfs-3g and lowntfs-3g with a few differences mentioned below in relevant options descriptions.
+It comes in two variants **ntfs-3g** and **lowntfs-3g** with a few differences mentioned below in relevant options descriptions.
 
-The volume to be mounted can be either a block device or an image file.
+The volume to be mounted can be either a block device or an image file, either by using the mount command or starting the driver:
+```
+mount -t ntfs-3g [-o option[,...]] volume mount_point
+or
+mount -t lowntfs-3g [-o option[,...]] volume mount_point
+or
+ntfs-3g [-o option[,...]] volume mount_point
+or
+lowntfs-3g [-o option[,...]] volume mount_point
+```
 
 ### Windows hibernation and fast restarting
 
 On computers which can be dual-booted into Windows or Linux, Windows has to be fully shut down before booting into Linux, otherwise the NTFS file systems on internal disks may be left in an inconsistent state and changes made by Linux may be ignored by Windows.
 
-So, Windows may not be left in hibernation when starting Linux, in order to avoid inconsistencies. Moreover, the fast restart feature available on recent Windows systems has to be disabled. This can be achieved by issuing as an Administrator the Windows command which disables both hibernation and fast restarting :
+In particular, Windows may not be left in hibernation when starting Linux, in order to avoid inconsistencies. Moreover, the fast restart feature available on recent Windows systems has to be disabled. This can be achieved by issuing as an Administrator the Windows command which disables both hibernation and fast restarting :
 ```
 powercfg /h off
 ```
@@ -31,22 +30,22 @@ By default, files and directories are owned by the effective user and group of t
 
 Doing so, all Windows users have full access to the files created by **ntfs-3g**.
 
-But, by setting the permissions option, you can benefit from the full ownership and permissions features as defined by POSIX. Moreover, by defining a Windows-to-Linux user mapping, the ownerships and permissions are even applied to Windows users and conversely.
+But, by setting the **permissions** option, you can benefit from the full ownership and permissions features as defined by POSIX. Moreover, by defining a Windows-to-Linux user mapping, the ownerships and permissions are even applied to Windows users and conversely.
 
 If **ntfs-3g** is set setuid-root then non-root users will be also able to mount volumes.
 
 ### Windows Filename Compatibility
-NTFS supports several filename namespaces: DOS, Win32 and POSIX. While the ntfs-3g driver handles all of them, it always creates new files in the POSIX namespace for maximum portability and interoperability reasons. This means that filenames are case sensitive and all characters are allowed except '/' and '\\0'. This is perfectly legal on Windows, though some application may get confused. The option windows_names may be used to apply Windows restrictions to new file names.
+NTFS supports several filename namespaces: DOS, Win32 and POSIX. While the ntfs-3g driver handles all of them, it always creates new files in the POSIX namespace for maximum portability and interoperability reasons. This means that filenames are case sensitive and all characters are allowed except '/' and '\\0'. This is perfectly legal on Windows, though some application may get confused. The option **windows_names** may be used to apply Windows restrictions to new file names.
 
 ### Alternate Data Streams (ADS)
 NTFS stores all data in streams. Every file has exactly one unnamed data stream and can have many named data streams.  The size of a file is the size of its unnamed data stream.  By default, ntfs-3g will only read the unnamed data stream.
 
-By using the options "streams_interface=windows", with the ntfs-3g driver (not possible with lowntfs-3g), you will be able to read any named data streams, simply by specifying the stream's name after a colon.
+By using the option **streams_interface=windows**, with the ntfs-3g driver (not possible with lowntfs-3g), you will be able to read any named data streams, simply by specifying the stream name after a colon.
 For example:
 ```
 cat some.mp3:artist
 ```
-Named data streams act like normal files, so you can read from them, write to them and even delete them (using rm).  You can list all the named data streams a file has by getting the "ntfs.streams.list" extended attribute.
+Named data streams act like normal files, so you can read from them, write to them and even delete them (using rm).  You can list all the named data streams a file has by getting the **ntfs.streams.list** extended attribute.
 
 ## OPTIONS
 Below is a summary of the options that ntfs-3g accepts.
@@ -291,7 +290,8 @@ umount /mnt/windows
 ## EXIT CODES
 To facilitate the use of the ntfs-3g driver in scripts, an exit code is returned to give an indication of the mountability status of a volume. Value 0 means success, and all other ones mean an error. The unique error codes are documented in the ntfs-3g.probe (8) manual page.
 ## KNOWN ISSUES
-Please see the [NTFS 3G FAQ](./NTFS-3G-FAQ) for common questions and known issues. If you would find a new one in the latest release of the software then please post an [ntfs-3g issue](https://github.com/tuxera/ntfs-3g/issues) describing it in detail so that the development team can be aware and take care of it. 
+Please see the [NTFS 3G FAQ](./NTFS-3G-FAQ) for common questions and known issues. If you would find a new one in the latest release of the software then please post an [ntfs-3g issue](../../issues) describing it in detail so that the development team can be aware of the issue and take care of it.
+
 ## AUTHORS
 ntfs-3g was based on and a major improvement to ntfsmount and libntfs which were written by Yura Pakhuchiy and the Linux-NTFS team. The improvements were made, the ntfs-3g project was initiated and currently led by long time Linux-NTFS team developer Szabolcs Szakacsits.
 ## THANKS
