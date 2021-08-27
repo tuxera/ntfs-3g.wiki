@@ -9,7 +9,7 @@ Besides the common file system features as defined by POSIX, NTFS-3G provides sp
 ## Features
 
 * Full file and directory access services according to POSIX rules : creating, deleting, reading, writing, updating, etc.
-* Special files (symlinks, sockets, character and block devices) implemented in Interix or WSL mode.
+* Special files (symlinks, sockets, fifos, character and block devices) implemented in Interix or WSL mode.
 * File ownership and permissions : the [ownership and permissions](File-Ownership-and-Permissions) of files, implemented according to POSIX rules, are interoperable with Windows.
 * POSIX ACLs : the ACLs, an extension to [ownership and permissions](File-Ownership-and-Permissions), defined in a POSIX draft, are interoperable with Windows.
 * Junction points : the [junction points and symbolic links](Junctions-Points,-Symbolic-Links-and-Reparse-Points) created by Windows are seen as symbolic links.
