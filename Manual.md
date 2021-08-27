@@ -290,7 +290,7 @@ umount /mnt/windows
 ## EXIT CODES
 To facilitate the use of the ntfs-3g driver in scripts, an exit code is returned to give an indication of the mountability status of a volume. Value 0 means success, and all other ones mean an error. The unique error codes are documented in the ntfs-3g.probe (8) manual page.
 ## KNOWN ISSUES
-Please see the [NTFS 3G FAQ](./NTFS-3G-FAQ) for common questions and known issues. If you would find a new one in the latest release of the software then please post an [ntfs-3g issue](../../issues) describing it in detail so that the development team can be aware of the issue and take care of it.
+Please see the [NTFS 3G FAQ](./NTFS-3G-FAQ) for common questions and known issues. If you would find a new one in the latest release of the software then please post an [ntfs-3g issue](../issues) describing it in detail so that the development team can be aware of the issue and take care of it.
 
 ## AUTHORS
 ntfs-3g was based on and a major improvement to ntfsmount and libntfs which were written by Yura Pakhuchiy and the Linux-NTFS team. The improvements were made, the ntfs-3g project was initiated and currently led by long time Linux-NTFS team developer Szabolcs Szakacsits.
