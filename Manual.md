@@ -280,7 +280,7 @@ ntfs-3g /dev/sda5 /home/user/mnt -o ro,uid=1000
 ```
 /etc/fstab entry for the above (the sixth and last field has to be zero to avoid a file system check at boot time) :
 ```
-/dev/sda5 /home/user/mnt ntfs\-3g ro,uid=1000 0 0
+/dev/sda5 /home/user/mnt ntfs-3g ro,uid=1000 0 0
 ```
 Unmount /mnt/windows:
 ```
