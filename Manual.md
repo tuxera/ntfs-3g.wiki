@@ -63,7 +63,9 @@ This option overrides the security measure restricting file access to the user m
 <details>
 <summary>atime, noatime, relatime</summary>
 The **atime** option updates inode access time for each access.
-The **noatime** option disables inode access time updates which can speed up file operations and prevent sleeping (notebook) disks spinning up too often thus saving energy and disk lifetime.
+
+The **noatime** option disables inode access time updates, which can speed up file operations and prevent sleeping (notebook) disks spinning up too often thus saving energy and disk lifetime.
+
 The **relatime** option is very similar to **noatime**. It updates inode access times relative to modify or change time. The access time is only updated if the previous access time was earlier than the current modify or change time. Unlike **noatime** this option doesn't break applications that need to know if a file has been read since the last time it was modified. This is the default behaviour.
 </details>
 
@@ -94,7 +96,7 @@ Set the  bitmask of the directory permissions that are not present. The value is
 
 <details>
 <summary>efs_raw</summary>
-This option should only be used in backup or restore situation. It changes the apparent size of files and the behavior of read and write operation so that encrypted files can be saved and restored without being decrypted. The user.ntfs.efsinfo extended attribute has also to be saved and restored for the file to be decrypted.
+This option should only be used in backup or restore situation. It changes the apparent size of files and the behavior of read and write operation so that encrypted files can be saved and restored without being decrypted. The **user.ntfs.efsinfo** extended attribute has also to be saved and restored for the file to be decrypted.
 </details>
 
 <details>
@@ -104,7 +106,7 @@ Set the  bitmask of the file permissions that are not present. The value is give
 
 <details>
 <summary>force</summary>
-This option is obsolete. It has been superseded by the recover and norecover options.
+This option is obsolete. It has been superseded by the **recover** and **norecover** options.
 </details>
 
 <details>
@@ -132,7 +134,7 @@ When creating a new file, set its initial protections according to inheritance r
 
 <details>
 <summary>locale=value</summary>
-This option can be useful when wanting a language specific locale environment. It is however discouraged as it leads to files with untranslatable chars to not be visible.
+This option can be useful when wanting a language specific locale environment. It is however discouraged as it leads to files with untranslatable characters to not be visible.
 </details>
 
 <details>
@@ -182,12 +184,12 @@ When the NTFS volume is hibernated, a read-write mount is denied and a read-only
 
 <details>
 <summary>ro</summary>
-Mount filesystem "read-only". Useful if Windows is hibernated or the NTFS journal file is unclean.
+Mount the filesystem "read-only". Useful if Windows is hibernated or the NTFS journal file is unclean.
 </details>
 
 <details>
 <summary>show_sys_files</summary>
-Show the metafiles in directory listings. Otherwise the default behaviour is to hide the metafiles, which are special files used to store the NTFS structure. Please note that even when this option is specified, "$MFT" may not be visible due to a glibc bug. Furthermore, irrespectively of show_sys_files, all files are accessible by name, for example you can always do
+Show the metafiles in directory listings. Otherwise the default behaviour is to hide the metafiles, which are special files used to store the NTFS structure. Please note that even when this option is specified, "$MFT" may not be visible due to a glibc bug. Furthermore, irrespectively of **show_sys_files**, all files are accessible by name, for example you can always do
 ```
 ls -l '$UpCase'.
 ```
@@ -195,17 +197,17 @@ ls -l '$UpCase'.
 
 <details>
 <summary>silent</summary>
-Do nothing, without returning any error, on chmod and chown operations and on permission checking errors, when the permissions option is not set and no user mapping file is defined. This option is on by default, and when set off (through option **no_def_opts**) ownership and permissions parameters have to be set.
+Do nothing, without returning any error, on chmod and chown operations and on permission checking errors, when the **permissions** option is not set and no user mapping file is defined. This option is on by default, and when set off (through option **no_def_opts**) ownership and permissions parameters have to be set.
 </details>
 
 <details>
-<summary>special_files=value</summary>
-This option selects a mode for representing a special file to be created (symbolic link, socket, fifo, character or block device). The mode can be **interix** or **wsl**, and existing files in either mode are recognized irrespective of the selected mode. Interix is the traditional mode, used by default, and wsl is interoperable with Windows WSL, but it is not compatible with Windows versions earlier than Windows 10.
+<summary>special_files=mode</summary>
+This option selects a mode for representing a special file to be created (symbolic link, socket, fifo, character or block device). The mode can be **interix** or **wsl**, and existing files in either mode are recognized irrespective of the selected mode. Interix is the traditional mode, used by default, and wsl is interoperable with Windows WSL, but it is not compatible with Windows versions earlier than Windows 10. Neither mode are interoperable with Windows.
 </details>
 
 <details>
-<summary>streams_interface=value</summary>
-This option controls how the user can access Alternate Data Streams (ADS) or in other words, named data streams. It can be set to, one of **none**, **windows** or **xattr**. If the option is set to **none**, the user will have no access to the named data streams. If it is set to **windows** (not possible with lowntfs-3g), then the user can access them just like in Windows (eg. cat file:stream). If it's set to **xattr**, then the named data streams are mapped to xattrs and user can manipulate them using {get,set}fattr utilities. The default is **xattr**.
+<summary>streams_interface=mode</summary>
+This option controls how the user can access Alternate Data Streams (ADS) or in other words, named data streams. The mode can be set to one of **none**, **windows** or **xattr**. If the option is set to **none**, the user will have no access to the named data streams. If it is set to **windows** (not possible with lowntfs-3g), then the user can access them just like in Windows (eg. cat file:stream). If it's set to **xattr**, then the named data streams are mapped to extended attribute and a user can manipulate them using {get,set}fattr utilities. The default is **xattr**.
 </details>
 
 <details>
@@ -242,17 +244,17 @@ The forbidden characters are the nine characters " * / : < > ? \\ | and those wh
 </details>
 
 ## USER MAPPING
-NTFS uses specific ids to record the ownership of files instead of the uid and gid used by Linux. As a consequence a mapping between the ids has to be defined for ownerships to be recorded into NTFS and recognized.
+NTFS uses specific ids to record the ownership of files instead of the uid (user id) and gid (group id) used by Linux. As a consequence a mapping between the ids has to be defined for ownerships to be recorded into NTFS files and recognized.
 
 By default, this mapping is fetched from the file **.NTFS-3G/UserMapping** located in the NTFS partition. The option **usermapping=** may be used to define another location. When the option **permissions** is set and no mapping file is found, a default mapping is used.
 
-Each line in the user mapping file defines a mapping. It is organized in three fields separated by colons. The first field identifies a uid, the second field identifies a gid and the third one identifies the corresponding NTFS id, known as a SID. The uid and the gid are optional and defining both of them for the same SID is not recommended.
+Each line in the user mapping file defines a mapping. It is organized in three fields separated by colons. The first field identifies a **uid**, the second field identifies a **gid** and the third one identifies the corresponding NTFS id, known as a **SID**. The **uid** and the **gid** are optional and defining both of them for the same SID is not recommended.
 
 If no interoperation with Windows is needed, you can use the option **permissions** to define a standard mapping. Alternately, you may define your own mapping by setting a single default mapping with no uid and gid. In both cases, files created on Linux will appear to Windows as owned by a foreign user, and files created on Windows will appear to Linux as owned by root. Just copy the example below and replace the 9 and 10-digit numbers by any number not greater than 4294967295. The resulting behavior is the same as the one with the option **permissions** set with no ownership option and no user mapping file available.
 ```
 ::S-1-5-21-3141592653-589793238-462643383-10000
 ```
-If a strong interoperation with Windows is needed, the mapping has to be defined for each user and group known in both system, and the SIDs used by Windows has to be collected. This will lead to a user mapping file like :
+If a strong interoperation with Windows is needed, the mapping has to be defined for each user and group known to both system, and the SIDs used by Windows has to be collected. This will lead to a user mapping file like :
 ```
 john::S-1-5-21-3141592653-589793238-462643383-1008
 mary::S-1-5-21-3141592653-589793238-462643383-1009
