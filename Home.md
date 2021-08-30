@@ -20,4 +20,3 @@ Besides the common file system features as defined by POSIX, NTFS-3G provides sp
 * Tools for managing ownership, permissions and ACLs : [ntfssecaudit](Checking-Ownership-and-Permission-Data-in-an-NTFS-Volume) checks the integrity of ownership, permissions and ACL, [ntfsusermap](Using-ntfsusermap-to-Build-a-User-Mapping-File) gives help to configure ownership.
 * Applying unfinished metadata updates by ntfsrecover when a device was unsafely unplugged from Windows.
 
-## Downloads
