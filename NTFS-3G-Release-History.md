@@ -1,3 +1,11 @@
+## Stable Version 2021.8.22 (August 30, 2021)
+* Fixed compile error when building with libfuse < 2.8.0
+* Fixed obsolete macros in configure.ac
+* Signalled support of UTIME_OMIT to external libfuse2
+* Fixed an improper macro usage in ntfscp.c
+* Updated the repository change in the README
+* Fixed vulnerability threats caused by maliciously tampered NTFS partitions
+
 ## Stable Version 2017.3.23AR.6 (February 1, 2021)
 * Used kernel cacheing on read-only mounts or with lowntfs-3g
 * Avoided information leak when processing garbled compressed data
