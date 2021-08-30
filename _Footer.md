@@ -1,1 +1,1 @@
-**NTFS-3G project is sponsored by [Tuxera Inc.](https://www.tuxera.com/)**
+<p align="center"><b>NTFS-3G project is sponsored by <a href="https://www.tuxera.com/">Tuxera Inc.</a></b></p>
