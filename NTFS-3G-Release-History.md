@@ -1,3 +1,8 @@
+## Security version 2022.5.17 (May 26, 2022)
+* improved defence against maliciously tampered NTFS partitions
+* improved defence against improper use of options
+* updated the documentation
+
 ## Stable Version 2021.8.22 (August 30, 2021)
 * Fixed compile error when building with libfuse < 2.8.0
 * Fixed obsolete macros in configure.ac
