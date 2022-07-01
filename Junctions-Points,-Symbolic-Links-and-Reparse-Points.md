@@ -1,9 +1,9 @@
 ## Table of Contents
-0. [Introduction](#introduction)
-1. [Directory Junctions](#directory-junctions)
-2. [Volume Junctions](#volume-junctions)
-3. [Symbolic Links](#symbolic-links-defined-since-vista)
-4. [Other Types of Reparse Points](#other-types-of-reparse-points)
+0. [Introduction](#user-content-introduction)
+1. [Directory Junctions](#user-content-directory-junctions)
+2. [Volume Junctions](#user-content-volume-junctions)
+3. [Symbolic Links](#user-content-symbolic-links-defined-since-vista)
+4. [Other Types of Reparse Points](#user-content-other-types-of-reparse-points)
 
 ## Introduction
 NTFS defines the concept of "[reparse point](http://msdn.microsoft.com/en-us/library/aa365503%28VS.85%29.aspx)" which is an optional attribute of files and directories meant to define some sort of preprocessing before accessing the said file or directory. For instance reparse points can be used to redirect access to files which have been moved to long term storage so that some application would retrieve them and make them directly accessible.
