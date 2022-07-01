@@ -2,7 +2,7 @@
 0. [Introduction](#user-content-introduction)
 1. [Directory Junctions](#user-content-directory-junctions)
 2. [Volume Junctions](#user-content-volume-junctions)
-3. [Symbolic Links](#user-content-symbolic-links-defined-since-vista)
+3. [Symbolic Links](#user-content-symbolic-links)
 4. [Other Types of Reparse Points](#user-content-other-types-of-reparse-points)
 
 ## Introduction
