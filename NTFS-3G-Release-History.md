@@ -1,3 +1,7 @@
+## Security release 2022.10.3 (Oct 31, 2022)
+* Rejected zero-sized runs
+* Avoided merging runlists with no runs
+
 ## Security version 2022.5.17 (May 26, 2022)
 * Improved defence against maliciously tampered NTFS partitions
 * Improved defence against improper use of options
