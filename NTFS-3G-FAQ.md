@@ -247,7 +247,7 @@ The most common explanations are
 
 Workaround: using the mount option “big_writes” generally reduces the CPU usage, provided the software requesting the writes supports big blocks.
 
-Status: An optimized, high-performance version, primarily for consumer electronics devices, is available commercially.
+Status: An optimized, high-performance version, primarily for consumer electronics devices, is available <a href="http://www.tuxera.com/products/tuxera-ntfs-embedded/">commercially</a>.
 </details>
 
 <details><summary>WHY IS WRITING HUGE FILES SLOWING DOWN?</summary>
