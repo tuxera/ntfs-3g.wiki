@@ -1,3 +1,23 @@
+## Stable version 2026.2.25 (Apr 21, 2026)
+* Fix bashism in configure script causing errors in non-bash shells.
+* **(mkntfs)** Enable microsecond-level volume creation time.
+* Fix two instances of an invalid errno state when encountering NULL in strings.
+* Fix a crash when a reparse tag could not be found in the index.
+* Fix incorrect MFT free records value when bitmap is expanded.
+* Fix 'extras' manpages being installed when extras are disabled.
+* Fix various instances of use-after-free conditions in the library and tools.
+* Fix typo in NTFS hibernation message. Thanks to Anil Kumar for the report/fix.
+* Escape commas in the fsname when libfuse 2.8 or higher is used.
+* **(ntfsclone)** Allow adjusting the sector size in the NTFS boot sector for the target device when restoring images.
+* Remove libdl dependency when building without external plugins.
+* **(ntfsinfo)** Show information about the logfile state when dumping metadata.
+* **(ntfsinfo)** Fix displaying crowded directories or indexes.
+* **(ntfsinfo)** Fix displaying the security descriptor list in ntfsinfo.
+* Fix heap buffer overflow when POSIX ACLs were enabled ([CVE-2026-40706](https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-4cwv-5285-63v9)). Thanks to Andrea Bocchetti for the report.
+* **(ntfsusermap)** Fix overflow when constructing backup filename.
+* Fix two time-of-check-time-of-use conditions.
+* Fix missing malloc/sscanf return value checks.
+
 ## Security release 2022.10.3 (Oct 31, 2022)
 * Rejected zero-sized runs
 * Avoided merging runlists with no runs
