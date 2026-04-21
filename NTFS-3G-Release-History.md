@@ -1,4 +1,4 @@
-## Stable version 2026.2.25 (Apr 21, 2026)
+## Stable version 2026.2.25 (April 21, 2026)
 * Fix bashism in configure script causing errors in non-bash shells.
 * **(mkntfs)** Enable microsecond-level volume creation time.
 * Fix two instances of an invalid errno state when encountering NULL in strings.
@@ -18,7 +18,7 @@
 * Fix two time-of-check-time-of-use conditions.
 * Fix missing malloc/sscanf return value checks.
 
-## Security release 2022.10.3 (Oct 31, 2022)
+## Security release 2022.10.3 (October 31, 2022)
 * Rejected zero-sized runs
 * Avoided merging runlists with no runs
 
