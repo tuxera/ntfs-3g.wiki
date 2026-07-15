@@ -1,3 +1,14 @@
+## Security release 2026.7.7 (July 15, 2026)
+- **(ntfscat)** Fix heap memory corruption when processing a corrupt or maliciously crafted filesystem. ([CVE-2026-42616](https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-p6mp-gp2j-7358))
+- Fix heap memory corruption when copying index data from root to an index block in a corrupt or maliciously crafted filesystem. ([CVE-2026-42617](https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-jv65-qqf7-f692))
+- Fix single-byte heap buffer overflow when decompressing maliciously crafted compressed file data. ([CVE-2026-42618](https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-6whp-3f63-97qw))
+- Fix heap buffer overflow when copying the tail data of an index block to a freshly allocated block. ([CVE-2026-46569](https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-xxv8-9r24-hcj9))
+- Fix out-of-bounds read when processing symlink reparse data in a corrupt or maliciously crafted filesystem. ([CVE-2026-46571](https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-52gr-j4pv-9pjh))
+- Fix heap memory corruption for maliciously crafted or corrupt index data descending to an out-of-bounds tree depth. ([CVE-2026-46570](https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-m6qq-pv5j-2wxc))
+- Fix heap buffer overflow for maliciously crafted or corrupt index data during a node split. ([CVE-2026-46572](https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-wx5r-gc7w-9hhc))
+- Fix heap buffer overflow when building inherited ACL data. ([CVE-2026-56135](https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-c9qg-fh4v-mq8r))
+- Fix out of bounds access when clearing an index root in maliciously crafted or corrupt index data. ([CVE-2026-56136](https://github.com/tuxera/ntfs-3g/security/advisories/GHSA-r66g-c39x-cw95))
+
 ## Stable version 2026.2.25 (April 21, 2026)
 * Fix bashism in configure script causing errors in non-bash shells.
 * **(mkntfs)** Enable microsecond-level volume creation time.
