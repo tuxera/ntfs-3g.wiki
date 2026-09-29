@@ -1,7 +1,7 @@
 ## Stable release 2026.9.28 (September 28, 2026)
-- Fix regression caused by overly strict return value check after MST fixups which was introduced in a security hardening commit (issues #217 and #218).
-- Fix option parsing issues in `ntfslabel` preventing setting labels beginning with '-' (issue #177).
-- Fix various low-impact instances of use-after-free and improper `realloc` usage (issue #153).
+- Fix regression caused by overly strict return value check after MST fixups which was introduced in a security hardening commit (issues [#217](https://github.com/tuxera/ntfs-3g/issues/217) and [#218](https://github.com/tuxera/ntfs-3g/issues/218)).
+- Fix option parsing issues in `ntfslabel` preventing setting labels beginning with '-' (issue [#177](https://github.com/tuxera/ntfs-3g/issues/177)).
+- Fix various low-impact instances of use-after-free and improper `realloc` usage (issue [#153](https://github.com/tuxera/ntfs-3g/issues/153)).
 
 ## Security release 2026.9.18 (September 23, 2026)
 - Guard against multiple creator-owner and creator-group ACEs during ACL inheritance.
