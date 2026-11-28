@@ -1,4 +1,4 @@
-## Stable release 2026.11.23 (November 24, 2026)
+## Stable release 2026.11.23 (November 27, 2026)
 - Various fixes for security issues and non-security bugs.
 - Fixes for many common compiler warnings.
 - Support for recent versions of libfuse.
