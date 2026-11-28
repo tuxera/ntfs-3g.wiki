@@ -1,3 +1,8 @@
+## Stable release 2026.11.23 (November 24, 2026)
+- Various fixes for security issues and non-security bugs.
+- Fixes for many common compiler warnings.
+- Support for recent versions of libfuse.
+
 ## Stable release 2026.9.28 (September 28, 2026)
 - Fix regression caused by overly strict return value check after MST fixups which was introduced in a security hardening commit (issues [#217](https://github.com/tuxera/ntfs-3g/issues/217) and [#218](https://github.com/tuxera/ntfs-3g/issues/218)).
 - Fix option parsing issues in `ntfslabel` preventing setting labels beginning with '-' (issue [#177](https://github.com/tuxera/ntfs-3g/issues/177)).
