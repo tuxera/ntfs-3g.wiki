@@ -1,3 +1,6 @@
+## Stable release 2026.11.30 (November 30, 2026)
+- Fix build regression when configured with `--enable-xattr-mappings`.
+
 ## Stable release 2026.11.23 (November 27, 2026)
 - Various fixes for security issues and non-security bugs.
 - Fixes for many common compiler warnings.
