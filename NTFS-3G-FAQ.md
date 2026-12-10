@@ -197,7 +197,7 @@ Workaround: Set “mainMem.useNamedFile=FALSE” in the .vmx file and VMware wil
 </details>
 
 ## Performance
-<details><summary>Why is writing slow using ‘dd’, ‘Amarok’ OR ‘encfs’?</summary>
+<details><summary>Why is writing slow using ‘dd’, ‘Amarok’ or ‘encfs’?</summary>
 By default they use the possible smallest, 512 or 1024 bytes, write block size which results **eight or four times** more work to do for FUSE, kernel and NTFS-3G. Since they are not optimized yet, the performance will suffer almost one fold in the worst case. Use at least 4 kB block size and the write speed will improve dramatically. Encfs is hit by a Linux kernel deficiency. Since it uses a non-page size internal header thus writes are not page aligned and the kernel will split them which halves encfs write performance.
 
 Amarok performance may depend on the codec. Updating FLAC files are known to be slow because the software uses very small buffer size.
