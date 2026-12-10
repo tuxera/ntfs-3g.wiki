@@ -2,11 +2,9 @@
 
 ## Most popular
 
-<details><summary>WHY CAN’T UNPRIVILEGED USERS MOUNT BLOCK DEVICES?</summary>
+<details><summary>Why can't unprivileged users mount block devices?</summary>
 
-**Alternately: "Why can't unprivileged users mount block devices?"** or
-
-**"Why do I get “fusermount: option blkdev is privileged" error?**
+**Alternately: **"Why do I get “fusermount: option blkdev is privileged" error?**
 
 Unprivileged block device mounts work only if all the below requirements are met:
 
@@ -33,7 +31,7 @@ usermod -aG ntfsuser allowed-user
 The setuid-root ntfs-3g driver applies the principle of least privilege during its lifetime as a safety measure.
 </details>
 
-<details><summary>WHY DOES NTFS-3G MOUNT MY PARTITION READ-ONLY?</summary>
+<details><summary>Why does NTFS-3G mount my partition read-only?</summary>
 
 **Alternately: Why does ntfs-3g repeatedly want Windows fully shut down?**
 
@@ -47,7 +45,7 @@ powercfg /h off
 ```
 </details>
 
-<details><summary>WHY DO I GET SYMLINKS TO “UNSUPPORTED REPARSE POINT”?</summary>
+<details><summary>Why do I get symlinks to “unsupported reparse point”?</summary>
 
 NTFS uses a “reparse point” feature to trigger advanced features. The most common ones are junctions and symlinks which ntfs-3g translates to Posix style symlinks. A few other reparse point types can be interpreted by ntfs-3g provided a specific plugin is installed. Currently these are files deduplicated by Windows Server 2012 and compressed system files used by Windows 10, which can both be read since ntfs-3g-2016.2.22AR.1
 
@@ -56,7 +54,7 @@ When ntfs-3g provides no support for some reparse point type, it is displayed as
 
 ## Usage
 
-<details><summary>HOW CAN I HOTPLUG AND AUTOMOUNT NTFS DEVICES?</summary>
+<details><summary>How can I hotplug and automount NTFS devices?</summary>
 
 The NTFS hotplug and automount support is highly distribution specific regarding the used technologies and the preferred mount configuration. This is what should happen on a higher level:
 
@@ -70,7 +68,7 @@ The NTFS-3G file system developers are working only on item 4. This is a huge an
 Solution: If you would like to have this feature in your distribution then please ask your distribution vendor or developers to support this feature.
 
 </details>
-<details><summary>MISSING, DISAPPEARED FILES OR DIRECTORIES?</summary>
+<details><summary>Why are there missing, disappeared files or directories?</summary>
 
 If the top directory is completely empty then it’s very probably that the NTFS volume is not mounted. If only some files are missing then please upgrade to at least NTFS-3G 2009.1.1 which has full, built-in Unicode UTF-8 conversion support.
 
@@ -85,33 +83,32 @@ powercfg /h off
 If your computer has a SSD plugged in, it might be used by Windows as a cache controlled either by the hardware (“Intel Fast Response Technology”) or by software (“Expresscache”, “ReadyCache”, etc.). This feature is generally not compatible with both Windows and Linux and you may have to disable it.
 </details>
 
-<details><summary>WHY ARE SOME FILENAMES GARBLED?</summary>
+<details><summary>Why are some filenames garbled?</summary>
 
-**Alternately: "Why are some filenames garbled?" or**
-**"What does 'Invalid or incomplete multibyte or wide character' mean?"**
+**Alternately: **"What does 'Invalid or incomplete multibyte or wide character' mean?"**
 
 Please make sure your terminal, terminal emulator or file manager is [Unicode](http://en.wikipedia.org/wiki/Unicode) capable and set it to UTF-8 handling.
 </details>
 
-<details><summary>WHY DO NTFS FILE SYSTEM CHECKS FAIL AT BOOT TIME?</summary>
+<details><summary>Why do NTFS file system checks fail at boot time?</summary>
 
 No open source NTFS checker is known to have been developed, so there is no point in requesting such a check.
 
 Until such a checker is available, do not enable the check at boot time and set the last (sixth) field of NTFS entries in **/etc/fstab** to zero. Use a proprietary checker, such as chkdsk on Windows, when a check or fix is wanted, typically after an unsafe unmount (power disruption, etc.).
 </details>
 
-<details><summary>CAN NTFS-3G CORRUPT THE MASTER BOOT RECORD (MBR) OR THE PARTITION TABLE?</summary>
+<details><summary>Can NTFS-3G corrupt the Master Boot Record (MBR) or the partition table?</summary>
 
-Both the <a href="http://en.wikipedia.org/wiki/Master_boot_record">MBR</a> and the [partition table](http://en.wikipedia.org/wiki/Master_boot_record) are outside of the NTFS disk area. This means that those disk areas are not visible and not accessible to the driver. Moreover NTFS-3G doesn’t need either information to function. It doesn’t read, write or modify any of them. In fact, the operating system doesn’t even let NTFS-3G to access those disk areas.The MBR and the partition table are typically modified (corrupted) by boot managers, partitioners, security software, recovery software, viruses and other malwares, or some hardware fault.
+No. Both the <a href="http://en.wikipedia.org/wiki/Master_boot_record">MBR</a> and the [partition table](http://en.wikipedia.org/wiki/Master_boot_record) are outside of the NTFS disk area. This means that those disk areas are not visible and not accessible to the driver. Moreover NTFS-3G doesn’t need either information to function. It doesn’t read, write or modify any of them. In fact, the operating system doesn’t even let NTFS-3G to access those disk areas.The MBR and the partition table are typically modified (corrupted) by boot managers, partitioners, security software, recovery software, viruses and other malwares, or some hardware fault.
 </details>
 
-<details><summary>WHY DO I GET “WARNING: DEFICIENT LINUX KERNEL DETECTED”?</summary>
+<details><summary>Why do I get “WARNING: Deficient Linux kernel detected”?</summary>
 The message means that you are using an old Linux kernel which is prone to data loss.
 
 Please upgrade.
 </details>
 
-<details><summary>WHY HAVE CHMOD AND CHOWN NO EFFECT?</summary>
+<details><summary>Why do “chmod“ and “chown“ have no effect?</summary>
 
 By default files on NTFS are owned by root with full access to everyone and new files are written that way to the device.
 
@@ -121,7 +118,9 @@ You can also force some user or group to appear as owning all files, but then yo
 
 </details>
 
-<details><summary>WHY DOES THE DRIVER ALLOW CASE SENSITIVE FILENAMES? OR WHY DOES THE DRIVER ALLOW SPECIAL CHARACTERS IN THE FILENAMES?</summary>
+<details><summary>Why does the driver allow case sensitive Filenames?</summary>
+**Alternately: **"Why does the driver allow special characters in the filenames?"**
+
 NTFS supports several filename namespaces at the same time: DOS, Win32 and POSIX. While the NTFS-3G driver handles all of them, it always creates new files in the POSIX namespace for maximum portability and interoperability reasons. This means that filenames are case sensitive and all characters are allowed except ‘/’ and ‘\0’.
 
 As Windows uses more restrictive naming rules, you can prevent ntfs-3g from creating new files which do not meet Windows file naming rules by mounting with the option **windows_names**.
@@ -129,17 +128,17 @@ As Windows uses more restrictive naming rules, you can prevent ntfs-3g from crea
 When mounting with the lowntfs-3g variant, you can get case insensitive access to files by using the option **ignore_case**. Doing so, all files will be shown with lower case letters in directory listings.
 
 </details>
-<details><summary>WHY DO I GET A “FILE EXISTS” MESSAGE WHEN DELETING AN EMPTY DIRECTORY?</summary>
+<details><summary>Why do I get a “File exists” message when deleting an empty directory?</summary>
 If the locale environment is not setup correctly before mount then glibc can’t convert some filenames, so they are not visible and the directory is indeed not empty.
 
 </details>
 
-<details><summary>WHY CAN’T I READ OR MODIFY SOME FILES?</summary>
+<details><summary>Why can’t I read or modify some files?</summary>
 NTFS supports built-in, transparent compression and encryption of files and directories on the file system level. Reading and writing transparently compressed files are fully supported, but reading or writing encrypted files are not supported. Please note that compressed files, like .zip, .gz, .rar, etc, can be freely modified because they are compressed on the file, not on the file system level.
 
 </details>
 
-<details><summary>WHY DOESN’T FILE DELETION FREE DISK SPACE?</summary>
+<details><summary>Why doesn't file deletion free disk space?</summary>
 In most cases it does, except for the following scenarios:
 
 * In some desktop configurations files are not deleted for real but moved into a ‘Trash’ or ‘.Trash-username’ directory in the root of the partition. When these directories are emptied then the disk space is reclaimed.
@@ -148,11 +147,11 @@ In most cases it does, except for the following scenarios:
 
 </details>
 
-<details><summary>WHY CAN’T I MOVE FILES TO TRASH?</summary>
+<details><summary>Why can’t I move files to trash?</summary>
 Moving a file to trash is only possible if the trash directory is owned by the current user. This implies that ownership of files has been enabled, either by forcing ownership to the current user or by using a generic ownership and permissions mode.
 </details>
 
-<details><summary>WHY IS THE MODIFICATION TIME SET TO CURRENT TIME WHEN I COPY A FILE ?</summary>
+<details><summary>Why is the modification time set to the current time when I copy a file?</summary>
 This generally happens when permission options are partially set and the uid of the current owner is not defined in the mount command. On Linux, only the owner is allowed to set the modification time of a file.
 
 Workaround : either set the uid option matching the current user, or remove permission related options, or else use the permissions option.
@@ -160,30 +159,30 @@ Workaround : either set the uid option matching the current user, or remove perm
 
 ## Functionality
 
-<details><summary>CAN I USE SWAP FILE SAFELY, DEADLOCK FREE ON NTFS?</summary>
+<details><summary>Cant I use a swap file safely, deadlock free on NTFS?</summary>
 Yes, this is possible if it’s properly setup. Below is the example how to create, initialize and turn on a 2 GB swap file safely, deadlock free:
 
 ```
 dd if=/dev/zero of=swapfile bs=1M count=2000 mkswap swapfile swapon swapfile
 ```
 
-You must turn off the swap file with ‘swapoff’ before you would be able to unmount NTFS. Please also note that other solutions, for example using swap on a loop device, are not safe and can cause deadlock!
+You must turn off the swap file with ‘swapoff’ before you would be able to unmount the NTFS volume. Please also note that other solutions, for example using swap on a loop device, are not safe and can cause deadlock!
 </details>
 
-<details><summary>CAN I BOOT LINUX FROM NTFS?</summary>
+<details><summary>Can I boot Linux from NTFS?</summary>
 Yes. For example by using LILO, the same way as with any other filesystem: copy the Linux boot files to NTFS, configure /etc/lilo.conf then run lilo.
 
 This is also possible with GRUB.
 </details>
 
 ## Applications
-<details><summary>WHY DOES WINE CRASH?</summary>
-User mounted partitions, e.g. when using the ‘user’ or ‘users’ mount options in the /etc/fstab file, are done with the ‘noexec’ mount option by default for security reasons. This means that memory mapping (mmap) files for execution will be denied.Another reason can be the lack of kernel support for shared writable mmap which was added to Linux kernel 2.6.26.
+<details><summary>Why does WINE crash?</summary>
+User mounted partitions, e.g. when using the ‘user’ or ‘users’ mount options in the /etc/fstab file, are done with the ‘noexec’ mount option by default for security reasons. This means that memory mapping (mmap) files for execution will be denied. Another reason can be the lack of kernel support for shared writable mmap which was added to Linux kernel 2.6.26.
 
 Solution: Add the ‘exec’ mount option to the end of the mount options. It’s important that the option to be the last one, otherwise other mount option can over judge its effect. However please also note that Wine was not designed to run arbitrary applications directly from a Windows partition. To do so, one must install the Windows application via Wine onto the Windows partition first.
 </details>
 
-<details><summary>WHY DOES VMWARE CRASH DURING STARTUP?</summary>
+<details><summary>Why does VMware crash during startup?</summary>
 VMware tries to use shared writable mmap for paging files but it can’t detect that it’s not always supported.
 
 Workaround: Set “mainMem.useNamedFile=FALSE” in the .vmx file. It will disable paging files and VMware will work fine, often with much better performance.
@@ -191,20 +190,20 @@ Workaround: Set “mainMem.useNamedFile=FALSE” in the .vmx file. It will disab
 Status: The VMware bug has been fixed in all hosted products (Workstation, Fusion, Player, …) released after Jan 30th 2008. Alternatively use Linux kernel 2.6.26 or later.
 </details>
 
-<details><summary>WHY IS VMWARE SLOW?</summary>
+<details><summary>Why is VMware slow?</summary>
 VMware uses shared writable mmap for paging files but it doesn’t detect that this method is very inefficient.
 
 Workaround: Set “mainMem.useNamedFile=FALSE” in the .vmx file and VMware will perform much better. Please also see this VMware Knowledge Base article which addresses troubleshooting the most common hosted disk I/O performance problems.
 </details>
 
 ## Performance
-<details><summary>WHY IS WRITING SLOW USING ‘DD’, ‘AMAROK’ OR ‘ENCFS’?</summary>
+<details><summary>Why is writing slow using ‘dd’, ‘Amarok’ OR ‘encfs’?</summary>
 By default they use the possible smallest, 512 or 1024 bytes, write block size which results **eight or four times** more work to do for FUSE, kernel and NTFS-3G. Since they are not optimized yet, the performance will suffer almost one fold in the worst case. Use at least 4 kB block size and the write speed will improve dramatically. Encfs is hit by a Linux kernel deficiency. Since it uses a non-page size internal header thus writes are not page aligned and the kernel will split them which halves encfs write performance.
 
 Amarok performance may depend on the codec. Updating FLAC files are known to be slow because the software uses very small buffer size.
 </details>
 
-<details><summary>WHY IS THE DRIVER SLOW?</summary>
+<details><summary>Why is the driver slow?</summary>
 Normally the I/O performance of NTFS-3G and the other file systems are very comparable. However there can be several reasons for real or believed inadequate performance in certain scenarios. All software and hardware components must work flawlessly together to get the best possible performance and if just one of them fails in some way then the overall system performance can suffer noticeably. If the NTFS-3G driver uses close to 100% CPU time then it’s usually a driver issue, though not always. Please see the details and <a href="https://www.tuxera.com/community/ntfs-3g-faq/#highcpu"explanation here</a>.
 
 If the NTFS-3G driver doesn’t use close to 100% CPU time then the problem is typically not directly related to and not caused by the NTFS-3G driver. The most likely explanations are
@@ -233,7 +232,7 @@ If the NTFS-3G driver doesn’t use close to 100% CPU time then the problem is t
 Status: An optimized, high-performance version, primarily for consumer electronics devices, is available <a href="http://www.tuxera.com/products/tuxera-ntfs-embedded/">commercially</a>.
 </details>
 
-<details><summary>WHY DOES THE DRIVER HAVE HIGH CPU UTILIZATION?</summary>
+<details><summary>Why does the driver have high CPU utilization?</summary>
 The most common explanations are
 
 * Not using at least NTFS-3G Version 2009.3.8.
@@ -252,7 +251,7 @@ Workaround: using the mount option “big_writes” generally reduces the CPU us
 Status: An optimized, high-performance version, primarily for consumer electronics devices, is available <a href="http://www.tuxera.com/products/tuxera-ntfs-embedded/">commercially</a>.
 </details>
 
-<details><summary>WHY IS WRITING HUGE FILES SLOWING DOWN?</summary>
+<details><summary>Why is writing huge files slowing down?</summary>
 Either you don’t use at least NTFS-3G Version 2009.3.8 or your disk space is highly fragmented in a close to full cluster allocation zone, or a highly sparse file is being updated (e.g. a bittorent file, VMware image file).
 
 Workaround: Use a software which can compact the disk space (e.g. the free, open source ntfsresize: shrink then enlarge after making a backup). Please note, file level defragmentation, what the built-in Windows defragmenter is only capable, does not help usually.
@@ -261,7 +260,7 @@ Solution: Please the status information here.
 </details>
 
 ## Windows CHKDSK
-<details><summary>WHY DOES CHKDSK REPORT “FREE SPACE MARKED AS ALLOCATED IN THE MFT BITMAP”?</summary>
+<details><summary>Why does “chkdsk“ report “Free space marked as allocated in the MFT bitmap”?</summary>
 
 Chkdsk sometimes optimizes the NTFS layout and later finds its own bugs (for instance when an index root attribute is moved from extent MFT record to the base one).
 
@@ -269,19 +268,19 @@ This is not expected to happen anymore on clean partitions.
 
 </details>
 
-<details><summary>WHY DOES CHKDSK REPORT “CLEANING UP XXX UNUSED …”?</summary>
+<details><summary>Why does “chkdsk“ report “Cleaning up XXX unused …”?</summary>
 The typical detailed error messages are the following (XXX are numbers): Cleaning up XXX unused index entries from index $SII of file 0x9. Cleaning up XXX unused index entries from index $SDH of file 0x9. Cleaning up XXX unused security descriptors. These messages are part of an optimization process which is completely independent of NTFS-3G. Nothing to worry about them.
 
 </details>
 
-<details><summary>WHY DOES CHKDSK REPORT “DELETING EXTENDED ATTRIBUTE SET DUE TO THE PRESENCE OF REPARSE POINT...”?</summary>
+<details><summary>Why does “chkdsk“ report “Deleting extended attribute set due to the presence of reparse point …”?</summary>
 Before Windows 10, "Extended Attributes sets" (aka EA sets) were considered incompatible with "Reparse Points". This requirement has been dropped in Windows 10, but older versions of chkdsk still enforce it, leading to damaged metadata.
 
 When using an external disc on different Windows versions, always use the chkdsk from the latest version.
 
 </details>
 
-<details><summary>WHY DOES CHKDSK REPORT “CORRECTING ERRORS IN THE UPPERCASE FILE”?</summary>
+<details><summary>Why does “chkdsk“ report “Correcting errors in the uppercase file”?</summary>
 Newer versions of Windows use the latest character table as defined by the Unicode consortium, and chkdsk checks against the table defined on the system on which it is running. As a consequence a mismatch on the uppercase table is found when the table does not have the same version as the current system. However, since Windows 7, chkdsk accepts valid uppercase table defined for a different Windows version.
 
 Currently, mkntfs creates the same uppercase file as defined by Windows 10.
