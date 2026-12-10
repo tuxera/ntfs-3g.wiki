@@ -159,7 +159,7 @@ Workaround : either set the uid option matching the current user, or remove perm
 
 ## Functionality
 
-<details><summary>Cant I use a swap file safely, deadlock free on NTFS?</summary>
+<details><summary>Can I use a swap file safely, deadlock free on NTFS?</summary>
 Yes, this is possible if it’s properly setup. Below is the example how to create, initialize and turn on a 2 GB swap file safely, deadlock free:
 
 ```
