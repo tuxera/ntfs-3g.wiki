@@ -1,9 +1,9 @@
 ## Stable release 2026.12.17 (December 17, 2026)
-- Fix two urgent regressions in compressed file support: #242 and #244
+- Fix two urgent regressions in compressed file support: [#242](https://github.com/tuxera/ntfs-3g/issues/242) and [#244](https://github.com/tuxera/ntfs-3g/issues/244)
 At least one of these regressions can result in data corruption when writing to compressed files, so we urge everyone to update.
-- Fix hang when attempting to get an ACL when ACLs are enabled at build time but not for the mount: #243
-- Fix ubsan warning due to left-shift of a negative number (not likely to be an issue in practice but undefined behaviour according to the standard): #227
-- Fix a missing malloc return value check: #240
+- Fix hang when attempting to get an ACL when ACLs are enabled at build time but not for the mount: [#243](https://github.com/tuxera/ntfs-3g/issues/243)
+- Fix ubsan warning due to left-shift of a negative number (not likely to be an issue in practice but undefined behaviour according to the standard): [#227](https://github.com/tuxera/ntfs-3g/issues/227)
+- Fix a missing malloc return value check: [#240](https://github.com/tuxera/ntfs-3g/issues/240)
 - Add support for using `chattr` to manipulate the compression attribute on directories and (to a limited extent) files.
   Note: `chattr +c` applied to a file does *not* compress it, it just marks it for compression. You have to truncate it to 0 and rewrite the   data for compression to happen at the moment.
 - Fix potential endianness issue in logfile.c (byteswap of native-endian value).
